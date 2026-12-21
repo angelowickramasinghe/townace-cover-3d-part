@@ -1,0 +1,14 @@
+{
+  "valid": true,
+  "solids": 1,
+  "volume_mm3": 154082.7823240032,
+  "bounds_mm": [
+    371.0000000000001,
+    64.46282279089925,
+    92.7716408269701
+  ],
+  "scan_vertices_inside_cover": 0,
+  "interference_points": [],
+  "coupon_valid": true,
+  "coupon_solids": 1
+}

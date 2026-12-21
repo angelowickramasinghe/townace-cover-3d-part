@@ -1,0 +1,22 @@
+import FreeCAD as App, FreeCADGui as Gui
+from FreeCAD import Vector as V
+import os
+root='/Users/angelowickramasinghe/Documents/ChatGPT/3D Part of VAN/output'
+p=os.path.join(root,'Townace_CR26_Cover.FCStd')
+doc=App.openDocument(p)
+for o in doc.Objects:
+ if o.ViewObject:o.ViewObject.Visibility=False
+for o in [doc.Cover,doc.AccessCap0,doc.AccessCap1]:
+ o.ViewObject.Visibility=True
+ o.ViewObject.ShapeColor=(0.10,0.11,0.13)
+ o.ViewObject.LineColor=(0.05,0.05,0.06)
+ o.ViewObject.DisplayMode='Flat Lines'
+ o.ViewObject.Deviation=0.08
+ o.ViewObject.AngularDeflection=12
+Gui.activeDocument().activeView().setCameraOrientation(App.Rotation(V(1,0,0),V(0,1,0),V(.25,.45,1),'ZYX').Q)
+Gui.activeDocument().activeView().fitAll()
+Gui.activeDocument().activeView().saveImage(os.path.join(root,'FreeCAD_Cover_View.png'),1800,900,'White')
+doc.recompute()
+doc.save()
+Gui.getMainWindow().showMaximized()
+Gui.updateGui()

@@ -1,0 +1,47 @@
+{
+  "Access_Cap_1.stl": {
+    "watertight": true,
+    "components": 1,
+    "size_mm": [
+      22.0,
+      22.0,
+      4.5
+    ]
+  },
+  "Access_Cap_2.stl": {
+    "watertight": true,
+    "components": 1,
+    "size_mm": [
+      22.0,
+      22.0,
+      4.5
+    ]
+  },
+  "Fit_Test_Wheel_End.stl": {
+    "watertight": true,
+    "components": 1,
+    "size_mm": [
+      38.0,
+      58.44,
+      73.22
+    ]
+  },
+  "Fit_Test_Bumper_End.stl": {
+    "watertight": true,
+    "components": 1,
+    "size_mm": [
+      39.0,
+      49.51,
+      82.86
+    ]
+  },
+  "Townace_CR26_Cover.stl": {
+    "watertight": true,
+    "components": 1,
+    "size_mm": [
+      371.0,
+      58.44,
+      91.56
+    ]
+  }
+}
