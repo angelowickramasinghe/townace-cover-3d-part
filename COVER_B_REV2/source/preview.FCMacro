@@ -1,0 +1,15 @@
+import FreeCAD as A,FreeCADGui as G,Mesh
+from pathlib import Path
+R=Path('/Users/angelowickramasinghe/Documents/ChatGPT/3D Part of VAN/COVER_B_REV2');W=R.parent
+d=A.newDocument('Cover_B_Revision_2')
+for e,c in [('Wheel',(.32,.34,.37)),('Bumper',(.45,.47,.50))]:
+ o=d.addObject('Mesh::Feature','Cover_B_'+e);o.Mesh=Mesh.Mesh(str(R/'assembly'/('Cover_B_'+e+'_Grained.stl')));o.ViewObject.ShapeColor=c;o.addProperty('App::PropertyString','RevisionNotes').RevisionNotes='8 mm mounts, rounded floor windows, pin/socket alignment; print test pieces first'
+for e in ['Front','Floor']:
+ o=d.addObject('Mesh::Feature','Existing_Join_B_'+e);o.Mesh=Mesh.Mesh(str(W/'MODIFIED_ENDER_3_V3_SE/assembly'/('Join_B_'+e+'.stl')));o.ViewObject.ShapeColor=(.8,.55,.2)
+d.recompute();G.activeDocument().activeView().setCameraOrientation(0,0,0,1) if False else None
+G.activeDocument().activeView().viewAxonometric();G.activeDocument().activeView().fitAll();G.updateGui();d.saveAs(str(R/'assembly/Cover_B_REV2.FCStd'))
+G.activeDocument().activeView().saveImage(str(R/'assembly/Front_Preview.png'),1500,900,'White')
+# Explicit view from the inner side toward -Z, tilted to reveal horizontal return.
+G.activeDocument().activeView().setCameraOrientation(A.Rotation(A.Vector(0,0,1),A.Vector(0,-1,-1)).Q);G.activeDocument().activeView().fitAll();G.updateGui()
+G.activeDocument().activeView().saveImage(str(R/'assembly/Inside_Preview.png'),1500,900,'White');d.save()
+(R/'source/preview.done').write_text('done')
