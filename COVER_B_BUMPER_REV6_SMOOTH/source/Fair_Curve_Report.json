@@ -1,0 +1,8 @@
+{
+  "method": "degree-5 fair B-spline, curvature constrained; C2 connection to unchanged joint",
+  "spline_end_X_mm": 133.5,
+  "max_curvature_second_derivative": 0.012000000000000052,
+  "joint_position_error_mm": 0.0,
+  "joint_tangent_error": 2.7755575615628914e-15,
+  "joint_curvature_error": -2.2551405187698492e-17
+}
