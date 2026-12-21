@@ -1,0 +1,1 @@
+Saved FreeCAD document with grained mesh and editable smooth construction.

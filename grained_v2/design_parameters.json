@@ -1,0 +1,115 @@
+{
+  "status": "SCAN-FITTED PROTOTYPE \u2014 physical fit not verified",
+  "units": "mm",
+  "wall": 3.0,
+  "bolt_span": 339.3656,
+  "mount_slot_width": 7.0,
+  "mount_slot_length": 12.0,
+  "access_diameter": 18.0,
+  "stations": [
+    [
+      -14,
+      40,
+      48,
+      -15
+    ],
+    [
+      0,
+      38,
+      49,
+      -18
+    ],
+    [
+      30,
+      38,
+      53,
+      -18
+    ],
+    [
+      70,
+      38,
+      56,
+      -18
+    ],
+    [
+      120,
+      38,
+      56,
+      -18
+    ],
+    [
+      155,
+      38,
+      57,
+      -18
+    ],
+    [
+      200,
+      38,
+      62,
+      -18
+    ],
+    [
+      250,
+      37,
+      69,
+      -18
+    ],
+    [
+      286,
+      36,
+      70,
+      -18
+    ],
+    [
+      315,
+      32,
+      63,
+      -18
+    ],
+    [
+      340,
+      24,
+      53,
+      -18
+    ],
+    [
+      357,
+      20,
+      49,
+      -14
+    ]
+  ],
+  "station_columns": [
+    "longitudinal_X",
+    "top_Y",
+    "front_Z",
+    "bottom_Y"
+  ],
+  "back_return_Z": -16.0,
+  "mounts": [
+    [
+      0,
+      0,
+      12
+    ],
+    [
+      339.3656,
+      0,
+      16
+    ]
+  ],
+  "notch_reference_centres": [
+    [
+      154,
+      8,
+      -6.5
+    ],
+    [
+      285.5,
+      8,
+      1.5
+    ]
+  ],
+  "notes": "Dimensions use Van.usdz metersPerUnit=1, converted to mm. Bolt centres are manually estimated from textured scan; slots, wall thickness and access caps are designed, not recovered OEM dimensions. Stations define a smoothed clearance envelope; no original cover backside was supplied."
+}

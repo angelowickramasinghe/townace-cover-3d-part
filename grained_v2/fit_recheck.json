@@ -1,0 +1,18 @@
+{
+  "cad_valid": true,
+  "cad_solids": 1,
+  "cad_volume_mm3": 154082.78232400326,
+  "errors": [],
+  "front_wall_ray_samples": 100,
+  "front_wall_thickness_range_mm": [
+    2.9999999999998224,
+    3.0000000000001137
+  ],
+  "scan_face_centroids_tested": 6345,
+  "scan_face_centroids_inside": 0,
+  "penetrating_centroids": [],
+  "cap_radial_clearance_mm": 0.3,
+  "cap_retention": "NOT VERIFIED: smooth cylindrical stem has clearance, no positive latch; do not regard as a retained friction plug.",
+  "mounting": "End fastener axes manually estimated; spacer thickness, screw length and thread engagement unverified.",
+  "release_status": "HOLD for vehicle fit-test and printer/material details"
+}

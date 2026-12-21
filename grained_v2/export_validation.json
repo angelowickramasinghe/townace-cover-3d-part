@@ -1,0 +1,15 @@
+{
+  "export_reloaded": true,
+  "watertight": true,
+  "winding_consistent": true,
+  "components": 1,
+  "vertices": 252291,
+  "faces": 504618,
+  "zero_area_faces": 0,
+  "volume_mm3": 155157.37881623465,
+  "bounds_mm": [
+    371.0,
+    58.4364013671875,
+    91.77383422851562
+  ]
+}

@@ -1,0 +1,17 @@
+import FreeCAD as App,FreeCADGui as Gui,Mesh,os
+from FreeCAD import Vector as V
+root='/Users/angelowickramasinghe/Documents/ChatGPT/3D Part of VAN'
+doc=App.openDocument(os.path.join(root,'output','Townace_CR26_Cover.FCStd'))
+obj=doc.addObject('Mesh::Feature','GrainedPrintMesh');obj.Label='GRAINED PRINT MESH — fit-test required';obj.Mesh=Mesh.Mesh(os.path.join(root,'grained_v2','Townace_CR26_Grained_PROTOTYPE.stl'))
+obj.addProperty('App::PropertyLength','MaximumGrainRelief').MaximumGrainRelief=.25
+obj.addProperty('App::PropertyString','Status').Status='PROTOTYPE — physical mounting and cap retention unverified'
+for o in doc.Objects:
+ if o.ViewObject:o.ViewObject.Visibility=False
+obj.ViewObject.Visibility=True;obj.ViewObject.ShapeColor=(.16,.17,.18);obj.ViewObject.DisplayMode='Flat Lines'
+# Mesh shading mode without triangle edges.
+obj.ViewObject.DisplayMode='Flat Lines' if 'Shaded' not in obj.ViewObject.listDisplayModes() else 'Shaded'
+Gui.activeDocument().activeView().viewTop();Gui.activeDocument().activeView().fitAll();Gui.updateGui()
+doc.Label='Townace CR26 — GRAINED PROTOTYPE — fit test required'
+doc.recompute();doc.saveAs(os.path.join(root,'grained_v2','Townace_CR26_Grained.FCStd'))
+Gui.activeDocument().activeView().saveImage(os.path.join(root,'grained_v2','FreeCAD_Grained_View.png'),1600,650,'White')
+open(os.path.join(root,'grained_v2','cad_saved.txt'),'w').write('Saved FreeCAD document with grained mesh and editable smooth construction.\n')
