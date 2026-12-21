@@ -1,0 +1,26 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+
+# Generated / temporary / duplicate files
+*.zip
+*.FCBak
+*.gcode
+*.log
+*.done
+*.error
+tmp/
+wall_art/
+
+# Raw photogrammetry capture frames (aligned scans, meshes, and plots are kept)
+analysis/capture_*.jpg
+
+# Exact duplicate folder of COVER_B_REV3_LIGHTER
+COVER_B_REV3_LIGHTER 3/
+
+# Root copy of TOWNACE_REV17_END_RELIEF/print/
+/print/
+
+# Unsplit duplicate of release_v3 + release_v4
+ORIGINAL/
