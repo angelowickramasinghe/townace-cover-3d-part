@@ -1,0 +1,11 @@
+{
+  "half_overlap_mm3": 0.0,
+  "cap_overlap_mm3": {
+    "Wheel": 0.0,
+    "Bumper": 0.0
+  },
+  "plate_overlap_mm3": {
+    "Front": 0.0,
+    "Floor": 0.0
+  }
+}

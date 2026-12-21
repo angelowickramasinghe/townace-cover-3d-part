@@ -1,0 +1,15 @@
+{
+  "sparse_infill_density": "4%",
+  "sparse_infill_pattern": "grid",
+  "wall_loops": "3",
+  "top_shell_layers": "4",
+  "bottom_shell_layers": "4",
+  "layer_height": "0.2",
+  "initial_layer_print_height": "0.2",
+  "line_width": "0.42",
+  "infill_combination": "0",
+  "enable_support": "0",
+  "skirt_loops": "1",
+  "brim_type": "no_brim",
+  "print_sequence": "by layer"
+}
