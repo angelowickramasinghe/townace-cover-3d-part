@@ -1,0 +1,11 @@
+STL filename,material,X_mm,Y_mm,Z_mm,purpose
+Cover_B_Wheel_REV3_PETG.stl,PETG,198.85,81.171,58.436,assembly
+TEST_Seam_B_Wheel.stl,PETG,27.85,81.171,56.059,test first
+TEST_Mount_B_Wheel.stl,PETG,38.0,73.434,58.436,test first
+Cover_B_Bumper_REV3_PETG.stl,PETG,177.95,91.774,56.339,assembly
+TEST_Seam_B_Bumper.stl,PETG,31.95,84.874,56.059,test first
+TEST_Mount_B_Bumper.stl,PETG,40.0,83.463,49.761,test first
+Join_B_Front_PETG.stl,PETG,40.0,8.969,28.0,assembly
+Join_B_Floor_PETG.stl,PETG,40.0,24.0,4.017,assembly
+Cap_B_Wheel_TPU95A_Print.stl,TPU95A,22.0,21.996,10.546,assembly
+Cap_B_Bumper_TPU95A_Print.stl,TPU95A,22.0,21.998,15.47,assembly

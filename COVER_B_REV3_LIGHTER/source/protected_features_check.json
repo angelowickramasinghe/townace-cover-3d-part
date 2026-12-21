@@ -1,0 +1,12 @@
+{
+  "Wheel": {
+    "mounts_removed_mm3": 0.0,
+    "wheel_bosses_removed_mm3": 0.0,
+    "bumper_pins_removed_mm3": 0.0
+  },
+  "Bumper": {
+    "mounts_removed_mm3": 0.0,
+    "wheel_bosses_removed_mm3": 0.0,
+    "bumper_pins_removed_mm3": 0.0
+  }
+}
