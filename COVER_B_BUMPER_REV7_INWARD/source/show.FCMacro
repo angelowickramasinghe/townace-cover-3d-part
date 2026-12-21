@@ -1,0 +1,30 @@
+import FreeCAD as A,FreeCADGui as G,Mesh,time,json
+from pathlib import Path
+from FreeCAD import Vector as V
+W=Path('/Users/angelowickramasinghe/Documents/ChatGPT/3D Part of VAN');R=W/'COVER_B_BUMPER_REV7_INWARD'
+try:
+ d=A.newDocument('RIGHT_Bumper_REV7_Inward');d.Label='RIGHT bumper REV7 - centre curve 4 mm inward'
+ def ob(n,p,c,t=0):
+  o=d.addObject('Mesh::Feature',n);o.Mesh=Mesh.Mesh(str(p));o.ViewObject.ShapeColor=c;o.ViewObject.Transparency=t
+  if 'Shaded' in o.ViewObject.listDisplayModes():o.ViewObject.DisplayMode='Shaded'
+  return o
+ scan=ob('RIGHT_Original_Scan',W/'RIGHT_SIDE_SCAN_REVIEW/models/RIGHT_SIDE_Original_Scan.stl',(.65,.68,.71),65)
+ wheel=ob('Printed_Wheel_UNCHANGED',W/'RIGHT_SIDE_SCAN_REVIEW/models/B_Wheel_DISPLAY.stl',(.12,.4,.7))
+ old=ob('PREVIOUS_REV6_HIDDEN',W/'COVER_B_BUMPER_REV6_SMOOTH/source/NEW_REV6_DISPLAY.stl',(.95,.45,.1))
+ new=ob('NEW_REV7_INWARD',R/'source/NEW_REV7_DISPLAY.stl',(.95,.45,.1))
+ exact=ob('Exact_REV7_Mesh_HIDDEN',R/'assembly/Cover_B_Bumper_REV7_RIGHT_SCAN_FRAME.stl',(.95,.45,.1));exact.ViewObject.Visibility=False
+ info=d.addObject('App::FeaturePython','Read_First')
+ for k,v in {'Change':'Smooth inward correction of maximum 4 mm at X=84.25, fading to zero at X=35 and 133.5. C2-continuous ends; no top lip.','Preserved':'All X>=133.5 mm and Z<=24.5 mm fixed before 0.005 mm mesh simplification. Printed wheel half unchanged.','FitStatus':'Original RIGHT scan, candidate alignment retained. Physical fit and printed wheel seating remain unverified.','Display':'Visible new mesh simplified 0.04 mm. Hidden Exact_REV7_Mesh contains full assembly mesh.','Material':'Less material than REV6; exact volumes in Validation.json.'}.items():info.addProperty('App::PropertyString',k);setattr(info,k,v)
+ def sync():
+  for _ in range(16):G.updateGui();time.sleep(.05)
+ def shot(n):
+  G.activeDocument().activeView().fitAll();sync();G.activeDocument().activeView().saveImage(str(R/'views'/n),1800,1000,'White')
+ scan.ViewObject.Visibility=False;new.ViewObject.Visibility=False;old.ViewObject.Visibility=True
+ G.activeDocument().activeView().setCameraOrientation(A.Rotation(V(1,0,0),-90).Q);shot('01_REV6_Before_Top.png')
+ old.ViewObject.Visibility=False;new.ViewObject.Visibility=True;shot('02_REV7_After_Top.png')
+ G.activeDocument().activeView().setCameraOrientation(A.Rotation(V(1,0,0),-65).Q);shot('03_REV7_After_Oblique.png')
+ scan.ViewObject.Visibility=True;shot('04_REV7_Scan_Assembly.png')
+ G.activeDocument().activeView().fitAll();sync();d.recompute();d.saveAs(str(R/'Van_RIGHT_REV7_INWARD_Fit.FCStd'))
+ (R/'source/show.done').write_text('Saved and opened')
+except:
+ import traceback;(R/'source/show.error').write_text(traceback.format_exc())

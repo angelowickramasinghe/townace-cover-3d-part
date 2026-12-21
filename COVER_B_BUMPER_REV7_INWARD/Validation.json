@@ -1,0 +1,52 @@
+{
+  "Cover_B_Bumper_REV7_INWARD": {
+    "size_mm": [
+      85.13623046875,
+      177.95000457763672,
+      56.33857727050781
+    ],
+    "watertight": true,
+    "consistent_winding": true,
+    "components": 1,
+    "zero_area_faces": 0,
+    "fits_Ender_with_6mm_brim": true
+  },
+  "geometry": {
+    "change": "REV6 fair silhouette pulled inward by a smooth 4 mm C2 bump across X=35..133.5; no top addition",
+    "target_top_edge": "REV6 outer silhouette minus 4*64*t^3*(1-t)^3, t=(X-35)/98.5 clipped 0..1; fixed C2 joint",
+    "max_inward_change_mm": 21.99352580394924,
+    "fair_profile_X_mm": [
+      -18,
+      133.5
+    ],
+    "preserved_region": "Z<=24.5 mm (mount bearing surfaces); all X>=133.5 mm (seam, joining plate, pins)",
+    "original_volume_mm3": 64594.32720847356,
+    "new_volume_mm3": 57242.88070738996,
+    "reduction_percent": 11.380947551876085,
+    "mesh_simplification_mm": 0.005,
+    "frame": "original unmirrored right-side scan; prior B candidate translation retained",
+    "physical_fit": "not verified; existing printed wheel interference unchanged"
+  },
+  "scan_points_tested": 3876,
+  "scan_points_inside": 0,
+  "scan_edges_tested": 3852,
+  "scan_edge_surface_crossings": 0,
+  "wheel_overlap_mm3": 0.0,
+  "front_plate_overlap_mm3": 0.0,
+  "floor_plate_overlap_mm3": 0.0,
+  "new_cap_overlap_mm3": 0.0,
+  "new_cap_watertight": true,
+  "seam_export_sample_max_deviation_mm": 0.00418844868203583,
+  "requested_inward_correction": {
+    "maximum_mm": 4.0,
+    "peak_X_mm": 84.25,
+    "zero_at_X_mm": [
+      35.0,
+      133.5
+    ],
+    "continuity": "position, slope and curvature continuous (C2)",
+    "minimum_outer_profile_body_separation_in_changed_band_mm": 5.4949448851627665,
+    "reduction_vs_REV6_percent": 0.27721778146737575,
+    "minimum_depth_map_scale": 0.41703102677610815
+  }
+}
