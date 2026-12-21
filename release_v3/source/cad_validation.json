@@ -1,0 +1,44 @@
+{
+  "caps": [
+    {
+      "name": "Wheel",
+      "valid": true,
+      "solids": 1,
+      "installed_cover_overlap_mm3": 0.0,
+      "volume_mm3": 1458.3544445767461,
+      "head_diameter_mm": 22,
+      "stem_diameter_mm": 17.4,
+      "barb_diameter_mm": 18.6,
+      "stem_bore_mm": 12.4,
+      "head_thickness_z_mm": 2,
+      "slots": 4,
+      "slot_width_mm": 1.2,
+      "leg_depth_below_outer_skin_mm": 6,
+      "head_standoff_mm": 0.35,
+      "barb_axial_clearance_nominal_mm": 0.5,
+      "barb_bottom_relief_Y_mm": 1.0,
+      "active_barbed_legs": 2
+    },
+    {
+      "name": "Bumper",
+      "valid": true,
+      "solids": 1,
+      "installed_cover_overlap_mm3": 0.0,
+      "volume_mm3": 1458.3544937150405,
+      "head_diameter_mm": 22,
+      "stem_diameter_mm": 17.4,
+      "barb_diameter_mm": 18.6,
+      "stem_bore_mm": 12.4,
+      "head_thickness_z_mm": 2,
+      "slots": 4,
+      "slot_width_mm": 1.2,
+      "leg_depth_below_outer_skin_mm": 6,
+      "head_standoff_mm": 0.35,
+      "barb_axial_clearance_nominal_mm": 0.5,
+      "barb_bottom_relief_Y_mm": 1.0,
+      "active_barbed_legs": 2
+    }
+  ],
+  "mirror": "x_B=343-x_A; y_B=y_A; z_B=z_A",
+  "side_B_fit": "not independently scanned or physically tested"
+}

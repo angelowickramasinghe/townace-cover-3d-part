@@ -1,0 +1,133 @@
+Feature,Parameter,Value,Units,Basis
+EndMount0,Length,22.0,mm,CAD construction before exterior trim
+EndMount0,Width,29.0,mm,CAD construction before exterior trim
+EndMount0,Height,4.0,mm,CAD construction before exterior trim
+EndMount0,X,-11.0,mm,Side A coordinates
+EndMount0,Y,-18.0,mm,Side A coordinates
+EndMount0,Z,12.0,mm,Side A coordinates
+MountFoot0,Length,22.0,mm,CAD construction before exterior trim
+MountFoot0,Width,4.0,mm,CAD construction before exterior trim
+MountFoot0,Height,37.0,mm,CAD construction before exterior trim
+MountFoot0,X,-11.0,mm,Side A coordinates
+MountFoot0,Y,-16.0,mm,Side A coordinates
+MountFoot0,Z,12.0,mm,Side A coordinates
+Gusset00,Length,2.0,mm,CAD construction before exterior trim
+Gusset00,Width,12.0,mm,CAD construction before exterior trim
+Gusset00,Height,37.0,mm,CAD construction before exterior trim
+Gusset00,X,-10.0,mm,Side A coordinates
+Gusset00,Y,-12.0,mm,Side A coordinates
+Gusset00,Z,14.0,mm,Side A coordinates
+Gusset01,Length,2.0,mm,CAD construction before exterior trim
+Gusset01,Width,12.0,mm,CAD construction before exterior trim
+Gusset01,Height,37.0,mm,CAD construction before exterior trim
+Gusset01,X,8.0,mm,Side A coordinates
+Gusset01,Y,-12.0,mm,Side A coordinates
+Gusset01,Z,14.0,mm,Side A coordinates
+EndMount1,Length,22.0,mm,CAD construction before exterior trim
+EndMount1,Width,29.0,mm,CAD construction before exterior trim
+EndMount1,Height,4.0,mm,CAD construction before exterior trim
+EndMount1,X,328.3656,mm,Side A coordinates
+EndMount1,Y,-18.0,mm,Side A coordinates
+EndMount1,Z,16.0,mm,Side A coordinates
+MountFoot1,Length,22.0,mm,CAD construction before exterior trim
+MountFoot1,Width,4.0,mm,CAD construction before exterior trim
+MountFoot1,Height,37.0,mm,CAD construction before exterior trim
+MountFoot1,X,328.3656,mm,Side A coordinates
+MountFoot1,Y,-16.0,mm,Side A coordinates
+MountFoot1,Z,16.0,mm,Side A coordinates
+Gusset10,Length,2.0,mm,CAD construction before exterior trim
+Gusset10,Width,12.0,mm,CAD construction before exterior trim
+Gusset10,Height,37.0,mm,CAD construction before exterior trim
+Gusset10,X,329.3656,mm,Side A coordinates
+Gusset10,Y,-12.0,mm,Side A coordinates
+Gusset10,Z,18.0,mm,Side A coordinates
+Gusset11,Length,2.0,mm,CAD construction before exterior trim
+Gusset11,Width,12.0,mm,CAD construction before exterior trim
+Gusset11,Height,37.0,mm,CAD construction before exterior trim
+Gusset11,X,347.3656,mm,Side A coordinates
+Gusset11,Y,-12.0,mm,Side A coordinates
+Gusset11,Z,18.0,mm,Side A coordinates
+UndersideRib0,Length,2.4,mm,CAD construction before exterior trim
+UndersideRib0,Width,4.0,mm,CAD construction before exterior trim
+UndersideRib0,Height,68.0,mm,CAD construction before exterior trim
+UndersideRib0,X,72.8,mm,Side A coordinates
+UndersideRib0,Y,-16.0,mm,Side A coordinates
+UndersideRib0,Z,-12.0,mm,Side A coordinates
+UndersideRib1,Length,2.4,mm,CAD construction before exterior trim
+UndersideRib1,Width,4.0,mm,CAD construction before exterior trim
+UndersideRib1,Height,69.0,mm,CAD construction before exterior trim
+UndersideRib1,X,152.8,mm,Side A coordinates
+UndersideRib1,Y,-16.0,mm,Side A coordinates
+UndersideRib1,Z,-12.0,mm,Side A coordinates
+UndersideRib2,Length,2.4,mm,CAD construction before exterior trim
+UndersideRib2,Width,4.0,mm,CAD construction before exterior trim
+UndersideRib2,Height,81.0,mm,CAD construction before exterior trim
+UndersideRib2,X,222.8,mm,Side A coordinates
+UndersideRib2,Y,-16.0,mm,Side A coordinates
+UndersideRib2,Z,-12.0,mm,Side A coordinates
+UndersideRib3,Length,2.4,mm,CAD construction before exterior trim
+UndersideRib3,Width,4.0,mm,CAD construction before exterior trim
+UndersideRib3,Height,82.0,mm,CAD construction before exterior trim
+UndersideRib3,X,283.8,mm,Side A coordinates
+UndersideRib3,Y,-16.0,mm,Side A coordinates
+UndersideRib3,Z,-12.0,mm,Side A coordinates
+EndCheek0,Length,2.5,mm,CAD construction before exterior trim
+EndCheek0,Width,4.0,mm,CAD construction before exterior trim
+EndCheek0,Height,64.0,mm,CAD construction before exterior trim
+EndCheek0,X,-14.0,mm,Side A coordinates
+EndCheek0,Y,-15.0,mm,Side A coordinates
+EndCheek0,Z,-16.0,mm,Side A coordinates
+EndCheek1,Length,2.5,mm,CAD construction before exterior trim
+EndCheek1,Width,4.0,mm,CAD construction before exterior trim
+EndCheek1,Height,65.0,mm,CAD construction before exterior trim
+EndCheek1,X,354.5,mm,Side A coordinates
+EndCheek1,Y,-14.0,mm,Side A coordinates
+EndCheek1,Z,-16.0,mm,Side A coordinates
+Section 0,longitudinal_X,-14,mm,Design loft control section
+Section 0,top_Y,40,mm,Design loft control section
+Section 0,front_Z,48,mm,Design loft control section
+Section 0,bottom_Y,-15,mm,Design loft control section
+Section 1,longitudinal_X,0,mm,Design loft control section
+Section 1,top_Y,38,mm,Design loft control section
+Section 1,front_Z,49,mm,Design loft control section
+Section 1,bottom_Y,-18,mm,Design loft control section
+Section 2,longitudinal_X,30,mm,Design loft control section
+Section 2,top_Y,38,mm,Design loft control section
+Section 2,front_Z,53,mm,Design loft control section
+Section 2,bottom_Y,-18,mm,Design loft control section
+Section 3,longitudinal_X,70,mm,Design loft control section
+Section 3,top_Y,38,mm,Design loft control section
+Section 3,front_Z,56,mm,Design loft control section
+Section 3,bottom_Y,-18,mm,Design loft control section
+Section 4,longitudinal_X,120,mm,Design loft control section
+Section 4,top_Y,38,mm,Design loft control section
+Section 4,front_Z,56,mm,Design loft control section
+Section 4,bottom_Y,-18,mm,Design loft control section
+Section 5,longitudinal_X,155,mm,Design loft control section
+Section 5,top_Y,38,mm,Design loft control section
+Section 5,front_Z,57,mm,Design loft control section
+Section 5,bottom_Y,-18,mm,Design loft control section
+Section 6,longitudinal_X,200,mm,Design loft control section
+Section 6,top_Y,38,mm,Design loft control section
+Section 6,front_Z,62,mm,Design loft control section
+Section 6,bottom_Y,-18,mm,Design loft control section
+Section 7,longitudinal_X,250,mm,Design loft control section
+Section 7,top_Y,37,mm,Design loft control section
+Section 7,front_Z,69,mm,Design loft control section
+Section 7,bottom_Y,-18,mm,Design loft control section
+Section 8,longitudinal_X,286,mm,Design loft control section
+Section 8,top_Y,36,mm,Design loft control section
+Section 8,front_Z,70,mm,Design loft control section
+Section 8,bottom_Y,-18,mm,Design loft control section
+Section 9,longitudinal_X,315,mm,Design loft control section
+Section 9,top_Y,32,mm,Design loft control section
+Section 9,front_Z,63,mm,Design loft control section
+Section 9,bottom_Y,-18,mm,Design loft control section
+Section 10,longitudinal_X,340,mm,Design loft control section
+Section 10,top_Y,24,mm,Design loft control section
+Section 10,front_Z,53,mm,Design loft control section
+Section 10,bottom_Y,-18,mm,Design loft control section
+Section 11,longitudinal_X,357,mm,Design loft control section
+Section 11,top_Y,20,mm,Design loft control section
+Section 11,front_Z,49,mm,Design loft control section
+Section 11,bottom_Y,-14,mm,Design loft control section

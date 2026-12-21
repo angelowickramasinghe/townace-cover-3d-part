@@ -1,0 +1,27 @@
+import FreeCAD as A, FreeCADGui as G, Mesh, os
+from FreeCAD import Vector as V
+R='/Users/angelowickramasinghe/Documents/ChatGPT/3D Part of VAN/release_v3'
+source=A.openDocument(os.path.join(R,'models','Townace_CR26_Pair_Construction.FCStd'))
+for side in ['A','B']:
+ d=A.newDocument('Townace_Side_'+side);d.Label='Townace CR26 - Side '+side+(' (scanned)' if side=='A' else ' (mirrored)')
+ m=d.addObject('Mesh::Feature','GrainedCover');m.Label='ASA cover '+side+' - grained print geometry';m.Mesh=Mesh.Mesh(os.path.join(R,'models','Cover_'+side+'_Grained.stl'))
+ m.addProperty('App::PropertyString','FitStatus').FitStatus='Prototype; '+('based on supplied scan' if side=='A' else 'mirrored assumption; opposite-side fit unverified')
+ m.addProperty('App::PropertyLength','NominalWall').NominalWall=3
+ m.addProperty('App::PropertyLength','MaximumGrain').MaximumGrain=.25
+ s=d.addObject('PartDesign::Feature','SmoothReference');s.Label='Smooth BRep - grain excluded';s.Shape=source.getObject('Side'+side).Shape
+ s.ViewObject.Visibility=False
+ for i,end in enumerate(['Wheel','Bumper']):
+  o=d.addObject('PartDesign::Feature','Cap'+end);o.Label='TPU 95A retained cap - '+end;o.Shape=source.getObject('Cap'+side+str(i)).Shape;o.ViewObject.ShapeColor=(.12,.13,.14);o.ViewObject.DisplayMode='Flat Lines'
+ m.ViewObject.ShapeColor=(.16,.17,.18)
+ if 'Shaded' in m.ViewObject.listDisplayModes():m.ViewObject.DisplayMode='Shaded'
+ G.activeDocument().activeView().viewTop();G.activeDocument().activeView().fitAll();G.updateGui();d.recompute();d.saveAs(os.path.join(R,'models','Townace_Side_'+side+'.FCStd'))
+# Assembly preview with clearly labelled display offset, not fitting coordinates.
+a=A.newDocument('Townace_Pair_Preview');a.Label='Townace - BOTH SIDES - display separated by 120 mm'
+for side,dy in [('A',0),('B',-120)]:
+ m=a.addObject('Mesh::Feature','Cover'+side);m.Label='Side '+side+(' - scanned' if side=='A' else ' - mirrored, displayed 120 mm below A');m.Mesh=Mesh.Mesh(os.path.join(R,'models','Cover_'+side+'_Grained.stl'));m.Placement.Base=V(0,dy,0);m.ViewObject.ShapeColor=(.13,.145,.17)
+ if 'Shaded' in m.ViewObject.listDisplayModes():m.ViewObject.DisplayMode='Shaded'
+ for i in range(2):
+  o=a.addObject('PartDesign::Feature','Cap'+side+str(i));o.Shape=source.getObject('Cap'+side+str(i)).Shape;o.Placement.Base=V(0,dy,0);o.ViewObject.ShapeColor=(.10,.11,.12)
+G.activeDocument().activeView().viewTop();G.activeDocument().activeView().fitAll();G.updateGui();a.recompute();a.saveAs(os.path.join(R,'models','Townace_Both_Sides_Preview.FCStd'))
+G.activeDocument().activeView().saveImage(os.path.join(R,'drawings','Both_Sides_Preview.png'),1800,1000,'White')
+open(os.path.join(R,'source','gui_saved.txt'),'w').write('Saved separate A and B FreeCAD models and labelled pair preview.\n')

@@ -1,0 +1,146 @@
+{
+  "Cap_A_Bumper_TPU95A_Print.stl": {
+    "watertight": true,
+    "winding_consistent": true,
+    "components": 1,
+    "zero_area_faces": 0,
+    "size_mm": [
+      21.999664306640625,
+      21.997913360595703,
+      15.470130920410156
+    ],
+    "positive_volume": true
+  },
+  "Cap_A_Wheel_TPU95A_Print.stl": {
+    "watertight": true,
+    "winding_consistent": true,
+    "components": 1,
+    "zero_area_faces": 0,
+    "size_mm": [
+      21.99958038330078,
+      21.996322631835938,
+      10.546455383300781
+    ],
+    "positive_volume": true
+  },
+  "Cap_B_Bumper_TPU95A_Print.stl": {
+    "watertight": true,
+    "winding_consistent": true,
+    "components": 1,
+    "zero_area_faces": 0,
+    "size_mm": [
+      21.999662399291992,
+      21.997913360595703,
+      15.470130920410156
+    ],
+    "positive_volume": true
+  },
+  "Cap_B_Wheel_TPU95A_Print.stl": {
+    "watertight": true,
+    "winding_consistent": true,
+    "components": 1,
+    "zero_area_faces": 0,
+    "size_mm": [
+      21.99957275390625,
+      21.996322631835938,
+      10.546455383300781
+    ],
+    "positive_volume": true
+  },
+  "Cover_A_350mm_Bed_45deg.stl": {
+    "watertight": true,
+    "winding_consistent": true,
+    "components": 1,
+    "zero_area_faces": 0,
+    "size_mm": [
+      311.83409881591797,
+      311.1269989013672,
+      58.4364013671875
+    ],
+    "positive_volume": true
+  },
+  "Cover_B_350mm_Bed_45deg.stl": {
+    "watertight": true,
+    "winding_consistent": true,
+    "components": 1,
+    "zero_area_faces": 0,
+    "size_mm": [
+      311.1269989013672,
+      311.83409881591797,
+      58.4364013671875
+    ],
+    "positive_volume": true
+  },
+  "Fastener_Span_Gauge_45deg.stl": {
+    "watertight": true,
+    "winding_consistent": true,
+    "components": 1,
+    "zero_area_faces": 0,
+    "size_mm": [
+      255.96649169921875,
+      255.96649169921875,
+      3.0
+    ],
+    "positive_volume": true
+  },
+  "Fit_A_Bumper.stl": {
+    "watertight": true,
+    "winding_consistent": true,
+    "components": 1,
+    "zero_area_faces": 0,
+    "size_mm": [
+      39.0,
+      82.86190032958984,
+      49.51493453979492
+    ],
+    "positive_volume": true
+  },
+  "Fit_A_Wheel.stl": {
+    "watertight": true,
+    "winding_consistent": true,
+    "components": 1,
+    "zero_area_faces": 0,
+    "size_mm": [
+      38.0,
+      73.2212142944336,
+      58.44544219970703
+    ],
+    "positive_volume": true
+  },
+  "Fit_B_Bumper.stl": {
+    "watertight": true,
+    "winding_consistent": true,
+    "components": 1,
+    "zero_area_faces": 0,
+    "size_mm": [
+      39.0,
+      82.86190032958984,
+      49.51493453979492
+    ],
+    "positive_volume": true
+  },
+  "Fit_B_Wheel.stl": {
+    "watertight": true,
+    "winding_consistent": true,
+    "components": 1,
+    "zero_area_faces": 0,
+    "size_mm": [
+      38.0,
+      73.2212142944336,
+      58.44544219970703
+    ],
+    "positive_volume": true
+  },
+  "Grain_Sample_40x25mm.stl": {
+    "watertight": true,
+    "winding_consistent": true,
+    "components": 1,
+    "zero_area_faces": 0,
+    "size_mm": [
+      40.0,
+      25.0,
+      3.2473058700561523
+    ],
+    "positive_volume": true
+  }
+}
