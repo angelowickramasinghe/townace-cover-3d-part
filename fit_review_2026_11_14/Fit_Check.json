@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-14",
+  "selected_file": "COVER_B_REV3_LIGHTER 3/print/Cover_B_Bumper_REV3_PETG.stl",
+  "matches_original_REV3": true,
+  "mesh_watertight": true,
+  "mesh_components": 1,
+  "half_overlap_mm3": 0.0,
+  "seam_gap_mm": 0.3,
+  "wheel_seam_X": 158.15,
+  "bumper_seam_X": 157.85,
+  "missing_mount_X": 3.6344,
+  "wheel_seam_to_missing_mount_axis_mm": 154.5156,
+  "bumper_body_length_without_pins_mm": 171.85,
+  "bumper_with_pins_length_mm": 177.95,
+  "pin_diameter_mm": 3.9,
+  "socket_diameter_mm": 4.6,
+  "nominal_radial_pin_clearance_mm": 0.35,
+  "actual_printed_counterpart_revision": "not explicitly confirmed",
+  "vehicle_measurement": "not supplied",
+  "fit_release": "NOT CONFIRMED",
+  "front_plate_overlap_mm3": 0.0,
+  "floor_plate_overlap_mm3": 0.0,
+  "bumper_cap_overlap_mm3": 0.0,
+  "gauge_volume_mm3": 36875.33290622683,
+  "gauge_vs_full_volume_percent": 57.08757162319906,
+  "gauge_bounds_mm": [
+    91.74556732177734,
+    177.9499969482422,
+    56.33857536315918
+  ],
+  "gauge_bed_fit_with_6mm_brim": true,
+  "user_reply": "It is alright"
+}

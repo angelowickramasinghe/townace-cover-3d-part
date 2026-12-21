@@ -1,0 +1,18 @@
+import FreeCAD as A,FreeCADGui as G,Mesh,Part,time,json
+from pathlib import Path
+R=Path('/Users/angelowickramasinghe/Documents/ChatGPT/3D Part of VAN/RIGHT_SIDE_SCAN_REVIEW')
+d=A.newDocument('RIGHT_Side_Actual_Scan_Review');d.Label='RIGHT SIDE - original scan; B placement UNVERIFIED'
+info=d.addObject('App::FeaturePython','ReadFirst');info.addProperty('App::PropertyString','Correction').Correction='Original scan is RIGHT side. Source A was designed against it. B is reflected; previous reflected scan scene did not verify physical right-side fit.'
+info.addProperty('App::PropertyString','CandidateTransform').CandidateTransform='B translated X=-3.6344 mm to align fastener X axes. No mirroring of scan or cover; physical pose not established.'
+for name,label,file,color in [('RightScan','RIGHT-SIDE VEHICLE - original survey, NOT mirrored','RIGHT_SIDE_Original_Scan.stl',(.65,.68,.70)),('WheelCandidate','Printed B wheel reference - candidate placement','B_Wheel_DISPLAY.stl',(.12,.4,.7)),('BumperCandidate','B bumper - candidate placement, not released for fit','B_Bumper_DISPLAY.stl',(.95,.45,.1))]:
+ o=d.addObject('Mesh::Feature',name);o.Label=label;o.Mesh=Mesh.Mesh(str(R/'models'/file));o.ViewObject.ShapeColor=color;o.ViewObject.Transparency=30 if name!='RightScan' else 20
+ if 'Shaded' in o.ViewObject.listDisplayModes():o.ViewObject.DisplayMode='Shaded'
+report=json.loads((R/'Right_Side_Check.json').read_text())
+for end,v in report['parts'].items():
+ pts=v['inside_points']
+ if pts:
+  o=d.addObject('Part::Feature',end+'InterferenceSamples');o.Label=end+' - scan samples INSIDE cover';o.Shape=Part.makeCompound([Part.Vertex(A.Vector(*p)) for p in pts]);o.ViewObject.PointColor=(1.,0.,0.);o.ViewObject.PointSize=6
+G.activeDocument().activeView().viewAxonometric();G.activeDocument().activeView().fitAll();d.recompute()
+for _ in range(20):G.updateGui();time.sleep(.05)
+d.saveAs(str(R/'RIGHT_Side_Scan_And_B_Candidate.FCStd'));G.activeDocument().activeView().saveImage(str(R/'views/Right_Side_Candidate.png'),1600,1000,'White')
+(R/'source/view.done').write_text('done')

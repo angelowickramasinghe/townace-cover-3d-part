@@ -1,0 +1,46 @@
+{
+  "scan_source": "Van.objcap/models/Van.usdz via saved metric registration",
+  "scan_frame": "analysis/registration.json",
+  "source_scan_closed": false,
+  "scan_triangles": 10575,
+  "scan_frame_unit": "mm",
+  "B_surface": "reflected source scan; NOT an independent opposite-side scan",
+  "current_photos": "17 HEIC images dated user-supplied; visual reference only; no scale or camera poses",
+  "photos_used_for_geometric_rescaling": false,
+  "assumed_mount_pitch_mm": 339.3656,
+  "new_photo_registration": "unmeasured; no calibrated photo-to-3D alignment performed",
+  "parts": {
+    "Wheel": {
+      "scan_vertices_and_centroids_tested": 4792,
+      "scan_samples_inside_cover": 0,
+      "scan_edges_tested": 4901,
+      "unique_scan_edge_cover_surface_crossings": 0,
+      "distance_points_tested": 533,
+      "sampled_surface_distance_min_mm": 2.131897093726919,
+      "sampled_surface_distance_percentiles_mm": [
+        2.975012091757078,
+        5.435823778679728,
+        15.643779070310531
+      ],
+      "inside_points_A": [],
+      "crossing_points_A": []
+    },
+    "Bumper": {
+      "scan_vertices_and_centroids_tested": 4224,
+      "scan_samples_inside_cover": 0,
+      "scan_edges_tested": 4388,
+      "unique_scan_edge_cover_surface_crossings": 0,
+      "distance_points_tested": 528,
+      "sampled_surface_distance_min_mm": 1.819061279296875,
+      "sampled_surface_distance_percentiles_mm": [
+        2.6588136727684377,
+        4.831039908593744,
+        18.504724975049257
+      ],
+      "inside_points_A": [],
+      "crossing_points_A": []
+    }
+  },
+  "result": "NO DETECTED SCAN INTERSECTION IN TESTS",
+  "limits": "Surface/mesh checks only. Scan is partial, B survey is mirrored, bolt centres estimated, real material scale/shrinkage and photo placement are not calibrated. No perfect-fit certification."
+}

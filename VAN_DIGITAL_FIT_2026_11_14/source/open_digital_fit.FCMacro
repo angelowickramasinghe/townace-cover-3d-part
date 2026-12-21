@@ -1,0 +1,56 @@
+import FreeCAD as A,FreeCADGui as G,Part,Mesh,json,time
+from FreeCAD import Vector as V
+from pathlib import Path
+R=Path('/Users/angelowickramasinghe/Documents/ChatGPT/3D Part of VAN/VAN_DIGITAL_FIT_2026_11_14');W=R.parent
+try:
+ d=A.newDocument('Townace_Scan_Digital_Fit');d.Label='Townace - Cover B digital fit - MIRRORED SCAN ESTIMATE'
+ info=d.addObject('App::FeaturePython','FitInfo');info.Label='READ FIRST - partial scan, B mirrored, physical fit unverified'
+ for key,val in {'Status':'DIGITAL SURFACE CHECK ONLY - physical fit not confirmed','ScanSource':'Van.objcap/models/Van.usdz; saved metric alignment','BReference':'Mirrored original mounting scan; opposite-side symmetry is an assumption','PhotoUse':'17 new photos reviewed visually; no numerical camera calibration or measured rescaling','ModelUnits':'mm','DisplayTolerance':'Cover display mesh simplified by <=0.25 mm; collision analysis uses full original meshes','MountPitch':'339.3656 mm, scan-estimated','PhotoFolder':'/Users/angelowickramasinghe/Downloads/Photos of Cover B in the VAN.'}.items():info.addProperty('App::PropertyString',key,'Fit review');setattr(info,key,val)
+ def mesh(name,label,path,color,trans=0):
+  o=d.addObject('Mesh::Feature',name);o.Label=label;o.Mesh=Mesh.Mesh(str(path));o.ViewObject.ShapeColor=color;o.ViewObject.Transparency=trans
+  if 'Shaded' in o.ViewObject.listDisplayModes():o.ViewObject.DisplayMode='Shaded'
+  return o
+ original=mesh('SourceScanA','SOURCE A - actual cropped scan (hidden)',R/'models/Original_Mounting_Scan_A.stl',(.65,.65,.65));original.ViewObject.Visibility=False
+ scan=mesh('EstimatedScanB','B MOUNTING AREA - mirrored scan ESTIMATE',R/'models/Estimated_Mounting_Surface_B_MIRRORED.stl',(.68,.70,.72))
+ wheel=mesh('PrintedWheelReference','Wheel half REV3 - nominal printed-part reference',R/'models/Cover_B_Wheel_DISPLAY_025mm.stl',(.12,.40,.68),25)
+ bumper=mesh('ProposedBumper','Bumper REV3 - proposed unprinted part',R/'models/Cover_B_Bumper_DISPLAY_025mm.stl',(.95,.48,.10),25)
+ mounts=d.addObject('App::DocumentObjectGroup','MountDatums');mounts.Label='Estimated mounting axes / seam - NOT measured from new photos'
+ for label,x,z in [('Existing end',343,12),('Missing end',3.6344,16)]:
+  o=d.addObject('Part::Feature',label.replace(' ','')+'Axis');o.Label=label+' fastener axis (estimated)';o.Shape=Part.makeLine(V(x,0,z-12),V(x,0,z+20));o.ViewObject.LineColor=(.85,.1,.1);o.ViewObject.LineWidth=3;mounts.addObject(o)
+  o=d.addObject('Part::Feature',label.replace(' ','')+'Seat');o.Label=label+' tab seating plane (design datum)';o.Shape=Part.makeCircle(5,V(x,0,z),V(0,0,1));o.ViewObject.LineColor=(.85,.1,.1);o.ViewObject.LineWidth=2;mounts.addObject(o)
+ seam=d.addObject('Part::Feature','SeamReference');seam.Label='Seam x=158; 0.30 mm designed gap';seam.Shape=Part.makeLine(V(158,-25,28),V(158,48,28));seam.ViewObject.LineColor=(.1,.65,.25);seam.ViewObject.LineWidth=2;mounts.addObject(seam)
+ plates=[]
+ for kind in ['Front','Floor']:
+  p=mesh('JoiningPlate'+kind,'Existing B joining plate - '+kind,W/'MODIFIED_ENDER_3_V3_SE/assembly'/('Join_B_'+kind+'.stl'),(.7,.58,.16));plates.append(p)
+ # Section curves expose the measured/reference surface against the actual cover cross-section.
+ sections=d.addObject('App::DocumentObjectGroup','SectionCurves');sections.Label='DISPLAY sections (0.25 mm tolerance) at seam and mounting axes - hidden'
+ for x in [3.6344,158,343]:
+  for ob,col in [(scan,(.4,.4,.4)),(wheel,(.12,.4,.68)),(bumper,(.95,.48,.10))]:
+   data=ob.Mesh.crossSections([((x,0,0),(1,0,0))],.05)
+   if data and data[0]:
+    wires=[]
+    for path in data[0]:
+     if len(path)>1:wires.append(Part.makePolygon([V(*p) for p in path]))
+    if wires:
+     q=d.addObject('Part::Feature',ob.Name+'Section'+str(x).replace('.','_'));q.Shape=Part.makeCompound(wires);q.ViewObject.LineColor=col;q.ViewObject.LineWidth=2;q.ViewObject.Visibility=False;sections.addObject(q)
+ def sync():
+  for _ in range(12):G.updateGui();time.sleep(.05)
+ def snap(name,orientation=None):
+  if orientation=='iso':G.activeDocument().activeView().viewAxonometric()
+  elif orientation=='front':G.activeDocument().activeView().viewTop()
+  elif orientation=='rear':G.activeDocument().activeView().viewBottom()
+  elif orientation=='end':G.activeDocument().activeView().viewLeft()
+  G.activeDocument().activeView().fitAll();sync();G.activeDocument().activeView().saveImage(str(R/'views'/name),1800,1100,'White')
+ wheel.ViewObject.Visibility=False;bumper.ViewObject.Visibility=False
+ for p in plates:p.ViewObject.Visibility=False
+ snap('01_Mounting_Area_Mirrored_Scan.png','iso')
+ wheel.ViewObject.Visibility=True;bumper.ViewObject.Visibility=True
+ for p in plates:p.ViewObject.Visibility=True
+ snap('02_Fitted_Assembly_Isometric.png','iso');snap('03_Fitted_Assembly_Front.png','front');snap('04_Fitted_Assembly_Rear.png','rear')
+ scan.ViewObject.Transparency=65;wheel.ViewObject.Transparency=0;bumper.ViewObject.Transparency=0
+ snap('05_Body_Transparent_Covers_Solid.png','iso')
+ scan.ViewObject.Transparency=30;wheel.ViewObject.Transparency=25;bumper.ViewObject.Transparency=25
+ d.recompute();G.activeDocument().activeView().viewAxonometric();G.activeDocument().activeView().fitAll();sync();d.saveAs(str(R/'Townace_Cover_B_Digital_Fit.FCStd'))
+ (R/'source/gui.done').write_text('Saved native scan-and-cover assembly and five views.')
+except:
+ import traceback;(R/'source/gui.error').write_text(traceback.format_exc())
