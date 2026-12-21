@@ -1,0 +1,10 @@
+{
+  "Bumper": {
+    "max_height_added_mm": 0.04031059418712877,
+    "max_outward_adjustment_mm": 3.2466796497437187
+  },
+  "Wheel": {
+    "max_height_added_mm": 4.5994957788630515,
+    "max_outward_adjustment_mm": 5.431347847056067
+  }
+}
