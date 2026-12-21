@@ -1,0 +1,24 @@
+file,material,purpose,quantity,X_mm,Y_mm,Z_mm
+Cover_A_Wheel_PETG.stl,PETG,Final assembly,1,198.85,81.171,58.436
+Joint_Test_A_Wheel_PETG.stl,PETG,Fit test,1,24.85,81.171,56.059
+Cover_B_Wheel_PETG.stl,PETG,Final assembly,1,198.85,81.171,58.436
+Joint_Test_B_Wheel_PETG.stl,PETG,Fit test,1,24.85,81.171,56.059
+Cover_A_Bumper_PETG.stl,PETG,Final assembly,1,171.85,91.774,56.339
+Joint_Test_A_Bumper_PETG.stl,PETG,Fit test,1,24.85,84.695,56.059
+Cover_B_Bumper_PETG.stl,PETG,Final assembly,1,171.85,91.774,56.339
+Joint_Test_B_Bumper_PETG.stl,PETG,Fit test,1,24.85,84.695,56.059
+Join_A_Floor_PETG.stl,PETG,Final assembly,1,40.0,24.0,4.017
+Join_A_Front_PETG.stl,PETG,Final assembly,1,40.0,8.969,28.0
+Join_B_Floor_PETG.stl,PETG,Final assembly,1,40.0,24.0,4.017
+Join_B_Front_PETG.stl,PETG,Final assembly,1,40.0,8.969,28.0
+Gauge_Bumper_PETG.stl,PETG,Fit test,1,187.683,15.995,3.0
+Gauge_Wheel_PETG.stl,PETG,Fit test,1,187.683,15.995,3.0
+Cap_A_Bumper_TPU95A_Print.stl,TPU 95A,Final assembly,1,22.0,21.998,15.47
+Cap_A_Wheel_TPU95A_Print.stl,TPU 95A,Final assembly,1,22.0,21.996,10.546
+Cap_B_Bumper_TPU95A_Print.stl,TPU 95A,Final assembly,1,22.0,21.998,15.47
+Cap_B_Wheel_TPU95A_Print.stl,TPU 95A,Final assembly,1,22.0,21.996,10.546
+Fit_A_Bumper.stl,PETG,Fit test,1,39.0,82.862,49.515
+Fit_A_Wheel.stl,PETG,Fit test,1,38.0,73.221,58.445
+Fit_B_Bumper.stl,PETG,Fit test,1,39.0,82.862,49.515
+Fit_B_Wheel.stl,PETG,Fit test,1,38.0,73.221,58.445
+Grain_Sample_40x25mm.stl,PETG,Fit test,1,40.0,25.0,3.247

@@ -1,0 +1,602 @@
+{
+  "printer_build_mm": [
+    220,
+    220,
+    250
+  ],
+  "brim_mm": 8,
+  "parts": {
+    "Cover_A_Wheel_PETG.stl": {
+      "size_mm": [
+        198.85000610351562,
+        81.17086791992188,
+        58.4364013671875
+      ],
+      "bounds_mm": [
+        [
+          10.574996948242188,
+          69.41456604003906,
+          0.0
+        ],
+        [
+          209.4250030517578,
+          150.58543395996094,
+          58.4364013671875
+        ]
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "zero_area_faces": 0,
+      "volume_mm3": 81371.31128141655,
+      "fits_with_8mm_brim": true
+    },
+    "Joint_Test_A_Wheel_PETG.stl": {
+      "size_mm": [
+        24.850006103515625,
+        81.17086791992188,
+        56.05889892578125
+      ],
+      "bounds_mm": [
+        [
+          97.57499694824219,
+          69.41456604003906,
+          0.0
+        ],
+        [
+          122.42500305175781,
+          150.58543395996094,
+          56.05889892578125
+        ]
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "zero_area_faces": 0,
+      "volume_mm3": 9680.825215227795,
+      "fits_with_8mm_brim": true
+    },
+    "Cover_B_Wheel_PETG.stl": {
+      "size_mm": [
+        198.85000610351562,
+        81.17086791992188,
+        58.4364013671875
+      ],
+      "bounds_mm": [
+        [
+          10.574996948242188,
+          69.41456604003906,
+          0.0
+        ],
+        [
+          209.4250030517578,
+          150.58543395996094,
+          58.4364013671875
+        ]
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "zero_area_faces": 0,
+      "volume_mm3": 81371.31122462881,
+      "fits_with_8mm_brim": true
+    },
+    "Joint_Test_B_Wheel_PETG.stl": {
+      "size_mm": [
+        24.850006103515625,
+        81.17086791992188,
+        56.05889892578125
+      ],
+      "bounds_mm": [
+        [
+          97.57499694824219,
+          69.41456604003906,
+          0.0
+        ],
+        [
+          122.42500305175781,
+          150.58543395996094,
+          56.05889892578125
+        ]
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "zero_area_faces": 0,
+      "volume_mm3": 9680.8252152278,
+      "fits_with_8mm_brim": true
+    },
+    "Cover_A_Bumper_PETG.stl": {
+      "size_mm": [
+        171.85000610351562,
+        91.77383422851562,
+        56.33857727050781
+      ],
+      "bounds_mm": [
+        [
+          24.074996948242188,
+          64.11308288574219,
+          0.0
+        ],
+        [
+          195.9250030517578,
+          155.8869171142578,
+          56.33857727050781
+        ]
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "zero_area_faces": 0,
+      "volume_mm3": 73444.93676317799,
+      "fits_with_8mm_brim": true
+    },
+    "Joint_Test_A_Bumper_PETG.stl": {
+      "size_mm": [
+        24.850006103515625,
+        84.69522094726562,
+        56.05909729003906
+      ],
+      "bounds_mm": [
+        [
+          97.57499694824219,
+          67.65238952636719,
+          0.0
+        ],
+        [
+          122.42500305175781,
+          152.3476104736328,
+          56.05909729003906
+        ]
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "zero_area_faces": 0,
+      "volume_mm3": 9810.220538304906,
+      "fits_with_8mm_brim": true
+    },
+    "Cover_B_Bumper_PETG.stl": {
+      "size_mm": [
+        171.85000610351562,
+        91.77383422851562,
+        56.33857727050781
+      ],
+      "bounds_mm": [
+        [
+          24.074996948242188,
+          64.11308288574219,
+          0.0
+        ],
+        [
+          195.9250030517578,
+          155.8869171142578,
+          56.33857727050781
+        ]
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "zero_area_faces": 0,
+      "volume_mm3": 73444.93676317802,
+      "fits_with_8mm_brim": true
+    },
+    "Joint_Test_B_Bumper_PETG.stl": {
+      "size_mm": [
+        24.850006103515625,
+        84.69522094726562,
+        56.05909729003906
+      ],
+      "bounds_mm": [
+        [
+          97.57499694824219,
+          67.65238952636719,
+          0.0
+        ],
+        [
+          122.42500305175781,
+          152.3476104736328,
+          56.05909729003906
+        ]
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "zero_area_faces": 0,
+      "volume_mm3": 9810.22053830491,
+      "fits_with_8mm_brim": true
+    },
+    "Join_A_Floor_PETG.stl": {
+      "size_mm": [
+        40.0,
+        24.0,
+        4.01694393157959
+      ],
+      "bounds_mm": [
+        [
+          90.0,
+          98.0,
+          0.0
+        ],
+        [
+          130.0,
+          122.0,
+          4.01694393157959
+        ]
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "zero_area_faces": 0,
+      "volume_mm3": 3694.7683150493554,
+      "fits_with_8mm_brim": true
+    },
+    "Join_A_Front_PETG.stl": {
+      "size_mm": [
+        40.0,
+        8.969284057617188,
+        28.0
+      ],
+      "bounds_mm": [
+        [
+          90.0,
+          105.5153579711914,
+          0.0
+        ],
+        [
+          130.0,
+          114.4846420288086,
+          28.0
+        ]
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "zero_area_faces": 0,
+      "volume_mm3": 4334.767385420851,
+      "fits_with_8mm_brim": true
+    },
+    "Join_B_Floor_PETG.stl": {
+      "size_mm": [
+        40.0,
+        24.0,
+        4.01694393157959
+      ],
+      "bounds_mm": [
+        [
+          90.0,
+          98.0,
+          0.0
+        ],
+        [
+          130.0,
+          122.0,
+          4.01694393157959
+        ]
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "zero_area_faces": 0,
+      "volume_mm3": 3694.7683150493554,
+      "fits_with_8mm_brim": true
+    },
+    "Join_B_Front_PETG.stl": {
+      "size_mm": [
+        40.0,
+        8.969284057617188,
+        28.0
+      ],
+      "bounds_mm": [
+        [
+          90.0,
+          105.5153579711914,
+          0.0
+        ],
+        [
+          130.0,
+          114.4846420288086,
+          28.0
+        ]
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "zero_area_faces": 0,
+      "volume_mm3": 4334.767385420852,
+      "fits_with_8mm_brim": true
+    },
+    "Gauge_Bumper_PETG.stl": {
+      "size_mm": [
+        187.68280029296875,
+        15.9951171875,
+        3.0
+      ],
+      "bounds_mm": [
+        [
+          16.158599853515625,
+          102.00244140625,
+          0.0
+        ],
+        [
+          203.84140014648438,
+          117.99755859375,
+          3.0
+        ]
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "zero_area_faces": 0,
+      "volume_mm3": 6277.59898036936,
+      "fits_with_8mm_brim": true
+    },
+    "Gauge_Wheel_PETG.stl": {
+      "size_mm": [
+        187.68280029296875,
+        15.9951171875,
+        3.0
+      ],
+      "bounds_mm": [
+        [
+          16.158599853515625,
+          102.00244140625,
+          0.0
+        ],
+        [
+          203.84140014648438,
+          117.99755859375,
+          3.0
+        ]
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "zero_area_faces": 0,
+      "volume_mm3": 6310.876446766735,
+      "fits_with_8mm_brim": true
+    },
+    "Cap_A_Bumper_TPU95A_Print.stl": {
+      "size_mm": [
+        21.999664306640625,
+        21.997909545898438,
+        15.470130920410156
+      ],
+      "bounds_mm": [
+        [
+          99.00016784667969,
+          99.00104522705078,
+          0.0
+        ],
+        [
+          120.99983215332031,
+          120.99895477294922,
+          15.470130920410156
+        ]
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "zero_area_faces": 0,
+      "volume_mm3": 1459.1176731928765,
+      "fits_with_8mm_brim": true
+    },
+    "Cap_A_Wheel_TPU95A_Print.stl": {
+      "size_mm": [
+        21.99957275390625,
+        21.996322631835938,
+        10.546455383300781
+      ],
+      "bounds_mm": [
+        [
+          99.00021362304688,
+          99.00183868408203,
+          0.0
+        ],
+        [
+          120.99978637695312,
+          120.99816131591797,
+          10.546455383300781
+        ]
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "zero_area_faces": 0,
+      "volume_mm3": 1458.3575146270066,
+      "fits_with_8mm_brim": true
+    },
+    "Cap_B_Bumper_TPU95A_Print.stl": {
+      "size_mm": [
+        21.999664306640625,
+        21.997909545898438,
+        15.470130920410156
+      ],
+      "bounds_mm": [
+        [
+          99.00016784667969,
+          99.00104522705078,
+          0.0
+        ],
+        [
+          120.99983215332031,
+          120.99895477294922,
+          15.470130920410156
+        ]
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "zero_area_faces": 0,
+      "volume_mm3": 1459.1179687879521,
+      "fits_with_8mm_brim": true
+    },
+    "Cap_B_Wheel_TPU95A_Print.stl": {
+      "size_mm": [
+        21.99957275390625,
+        21.996322631835938,
+        10.546455383300781
+      ],
+      "bounds_mm": [
+        [
+          99.00021362304688,
+          99.00183868408203,
+          0.0
+        ],
+        [
+          120.99978637695312,
+          120.99816131591797,
+          10.546455383300781
+        ]
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "zero_area_faces": 0,
+      "volume_mm3": 1458.4234191248404,
+      "fits_with_8mm_brim": true
+    },
+    "Fit_A_Bumper.stl": {
+      "size_mm": [
+        39.0,
+        82.86190795898438,
+        49.51493453979492
+      ],
+      "bounds_mm": [
+        [
+          90.5,
+          68.56904602050781,
+          0.0
+        ],
+        [
+          129.5,
+          151.4309539794922,
+          49.51493453979492
+        ]
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "zero_area_faces": 0,
+      "volume_mm3": 17782.59151052052,
+      "fits_with_8mm_brim": true
+    },
+    "Fit_A_Wheel.stl": {
+      "size_mm": [
+        38.0,
+        73.22122192382812,
+        58.44544219970703
+      ],
+      "bounds_mm": [
+        [
+          91.0,
+          73.38938903808594,
+          0.0
+        ],
+        [
+          129.0,
+          146.61061096191406,
+          58.44544219970703
+        ]
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "zero_area_faces": 0,
+      "volume_mm3": 18474.461267443534,
+      "fits_with_8mm_brim": true
+    },
+    "Fit_B_Bumper.stl": {
+      "size_mm": [
+        39.0,
+        82.86190795898438,
+        49.51493453979492
+      ],
+      "bounds_mm": [
+        [
+          90.5,
+          68.56904602050781,
+          0.0
+        ],
+        [
+          129.5,
+          151.4309539794922,
+          49.51493453979492
+        ]
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "zero_area_faces": 0,
+      "volume_mm3": 17782.421836764395,
+      "fits_with_8mm_brim": true
+    },
+    "Fit_B_Wheel.stl": {
+      "size_mm": [
+        38.0,
+        73.22122192382812,
+        58.44544219970703
+      ],
+      "bounds_mm": [
+        [
+          91.0,
+          73.38938903808594,
+          0.0
+        ],
+        [
+          129.0,
+          146.61061096191406,
+          58.44544219970703
+        ]
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "zero_area_faces": 0,
+      "volume_mm3": 18472.731268953245,
+      "fits_with_8mm_brim": true
+    },
+    "Grain_Sample_40x25mm.stl": {
+      "size_mm": [
+        40.0,
+        25.0,
+        3.2473058700561523
+      ],
+      "bounds_mm": [
+        [
+          90.0,
+          97.5,
+          0.0
+        ],
+        [
+          130.0,
+          122.5,
+          3.2473058700561523
+        ]
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "zero_area_faces": 0,
+      "volume_mm3": 3092.704678680327,
+      "fits_with_8mm_brim": true
+    }
+  },
+  "assembly": {
+    "original_length_mm": 371.0,
+    "length_after_assembly_mm": 371.0,
+    "seam_gap_mm": 0.3,
+    "side_B": "mirrored, not independently scanned",
+    "joining_hardware_per_cover": "8 x M3 bolts, washers and nuts; initial bolt length 16 mm, verify clearances",
+    "physical_fit": "unverified",
+    "slicer_validation": "mesh and bed bounds checked; no G-code or physical print generated"
+  },
+  "scan_sample": {
+    "points_near_joint": 1979,
+    "side": "A only",
+    "inside_new_plates": {
+      "Join_A_Floor": 0,
+      "Join_A_Front": 0
+    }
+  }
+}

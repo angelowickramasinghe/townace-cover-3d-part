@@ -1,0 +1,13 @@
+import FreeCAD as A, FreeCADGui as G, Mesh
+from pathlib import Path
+R=Path('/Users/angelowickramasinghe/Documents/ChatGPT/3D Part of VAN/MODIFIED_ENDER_3_V3_SE')
+d=A.newDocument('Townace_Ender3_Grained')
+for side,dy in [('A',0),('B',-100)]:
+ for end in ['Wheel','Bumper']:
+  o=d.addObject('Mesh::Feature','Cover_'+side+'_'+end);o.Mesh=Mesh.Mesh(str(R/'assembly'/('Cover_'+side+'_'+end+'_PETG.stl')));o.Placement.Base=A.Vector(0,dy,0);o.ViewObject.ShapeColor=(.23,.25,.28) if end=='Wheel' else (.36,.38,.42)
+ for kind in ['Front','Floor']:
+  o=d.addObject('Mesh::Feature','Join_'+side+'_'+kind);o.Mesh=Mesh.Mesh(str(R/'assembly'/('Join_'+side+'_'+kind+'.stl')));o.Placement.Base=A.Vector(0,dy,0);o.ViewObject.ShapeColor=(.8,.55,.2)
+d.Label='Ender 3 V3 SE - grained pair - B display offset 100 mm'
+d.recompute();G.activeDocument().activeView().viewAxonometric();G.activeDocument().activeView().fitAll();G.updateGui();d.saveAs(str(R/'assembly/Townace_Ender3_Grained_Preview.FCStd'))
+G.activeDocument().activeView().saveImage(str(R/'assembly/Assembly_Preview.png'),1600,1000,'White')
+(R/'source/preview.done').write_text('Saved')

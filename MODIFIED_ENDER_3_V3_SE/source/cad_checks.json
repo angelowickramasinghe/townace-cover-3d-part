@@ -1,0 +1,58 @@
+{
+  "seam_x_A": 185.0,
+  "seam_x_B": 158.0,
+  "seam_gap_mm": 0.3,
+  "join_holes_diameter_mm": 3.4,
+  "plate_nominal_thickness_mm": 4.0,
+  "plate_clearance_mm": 0.25,
+  "join_bolt_positions_A": {
+    "floor": [
+      [
+        173,
+        -6
+      ],
+      [
+        173,
+        6
+      ],
+      [
+        197,
+        -6
+      ],
+      [
+        197,
+        6
+      ]
+    ],
+    "front": [
+      [
+        173,
+        8
+      ],
+      [
+        173,
+        22
+      ],
+      [
+        197,
+        8
+      ],
+      [
+        197,
+        22
+      ]
+    ]
+  },
+  "plates": {
+    "Floor": {
+      "cover_overlap_mm3": 0.0,
+      "valid": true,
+      "volume_mm3": 3694.732657955701
+    },
+    "Front": {
+      "cover_overlap_mm3": 0.0,
+      "valid": true,
+      "volume_mm3": 4334.732760617361
+    }
+  }
+}
