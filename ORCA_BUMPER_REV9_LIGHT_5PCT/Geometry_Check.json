@@ -1,0 +1,71 @@
+{
+  "mesh": {
+    "watertight": true,
+    "consistent_winding": true,
+    "components": 1,
+    "zero_area_triangles": 0,
+    "print_size_mm": [
+      84.51551055908203,
+      177.9499969482422,
+      56.04948806762695
+    ],
+    "fits_with_6mm_brim": true
+  },
+  "floor_cutouts": {
+    "count_enlarged": 2,
+    "7mm_border_at_section_Y_mm": -16.5,
+    "corner_radius_mm": 1.5,
+    "cut_Y_mm": [
+      -24.8,
+      -14.8
+    ],
+    "cut_X_ranges_mm": [
+      [
+        20.3656,
+        47.3656
+      ],
+      [
+        61.3656,
+        108.3656
+      ]
+    ],
+    "previous_model_volume_mm3": 56885.27792690054,
+    "new_model_volume_mm3": 55796.98772551631,
+    "removed_model_volume_mm3": 1088.2902013842322,
+    "solid_volume_reduction_percent": 1.9131315536204658,
+    "flat_bed_plane_scan_Y_mm": -18,
+    "print_rotation_from_REV8_Z_deg": 180,
+    "protected": "Purple-profile curve and functional mount/joint features retained. Two opening tools avoid X<=16 and X>=133.5. Only texture below Y=-18 is shaved for flat bed contact."
+  },
+  "scan_to_print_transform": [
+    [
+      0.0,
+      0.0,
+      1.0,
+      83.74224472045898
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      38.659400939941406
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      18.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "added_outside_previous_mm3": 6.383779085202453e-06,
+  "protected_regions": {
+    "mount_removed_mm3": 3.765467913178592e-06,
+    "joint_removed_mm3": 0.0
+  }
+}

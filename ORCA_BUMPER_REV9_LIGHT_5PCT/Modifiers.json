@@ -1,0 +1,66 @@
+[
+  {
+    "name": "MOUNT - 5 walls 100pct",
+    "scan_bounds_mm": [
+      [
+        -17.0,
+        -18.0,
+        13.0
+      ],
+      [
+        17.0,
+        15.0,
+        50.0
+      ]
+    ],
+    "bed_center_mm": [
+      115.24224472045898,
+      38.659400939941406,
+      16.5
+    ],
+    "bed_size_mm": [
+      37.0,
+      34.0,
+      33.0
+    ],
+    "settings": {
+      "wall_loops": "5",
+      "sparse_infill_density": "100%",
+      "sparse_infill_pattern": "rectilinear",
+      "ensure_vertical_shell_thickness": "ensure_all",
+      "detect_narrow_internal_solid_infill": "1"
+    }
+  },
+  {
+    "name": "JOINT - 4 walls 35pct",
+    "scan_bounds_mm": [
+      [
+        133.5,
+        -18.0,
+        -16.0
+      ],
+      [
+        161.0,
+        28.0,
+        72.0
+      ]
+    ],
+    "bed_center_mm": [
+      111.74224472045898,
+      185.9094009399414,
+      23.0
+    ],
+    "bed_size_mm": [
+      88.0,
+      27.5,
+      46.0
+    ],
+    "settings": {
+      "wall_loops": "4",
+      "sparse_infill_density": "35%",
+      "sparse_infill_pattern": "gyroid",
+      "ensure_vertical_shell_thickness": "ensure_all",
+      "detect_narrow_internal_solid_infill": "1"
+    }
+  }
+]

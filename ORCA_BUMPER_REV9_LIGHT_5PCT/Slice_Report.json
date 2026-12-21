@@ -1,0 +1,48 @@
+{
+  "engine": "OrcaSlicer 2.4.2",
+  "time_estimate": "3h 59m 18s",
+  "filament_g": 56.32,
+  "filament_mm": 18884.56,
+  "print_extrusion_XY_bounds_mm": [
+    [
+      62.147,
+      19.25
+    ],
+    [
+      152.265,
+      200.75
+    ]
+  ],
+  "max_print_Z_mm": 56.04,
+  "role_extrusion_grams_approx": {
+    "Brim": 0.7753900129455644,
+    "Support": 3.3925691985151336,
+    "Support interface": 1.3161806436223873,
+    "Inner wall": 20.101844855183256,
+    "Outer wall": 12.56660354397688,
+    "Bottom surface": 0.6114930707221693,
+    "Overhang wall": 0.22467426273624166,
+    "Internal solid infill": 11.073871328574832,
+    "Bridge": 0.17819555307810753,
+    "Sparse infill": 4.109815601480874,
+    "Internal Bridge": 1.0040409089641582,
+    "Top surface": 0.8799854299868279
+  },
+  "max_nominal_flow_mm3_s": 13.044391800419353,
+  "requested_global_settings_verified": {
+    "sparse_infill_density": "5%",
+    "wall_loops": 2
+  },
+  "local_settings": "Mount 5 walls 100%; joint 4 walls 35% (3MF volume settings separately verified)",
+  "same_settings_cutout_comparison": {
+    "baseline_REV8_flat_bed_no_extra_cutouts_g": 57.01,
+    "baseline_time": "4h 2m 12s",
+    "REV9_g": 56.32,
+    "filament_saved_g": 0.69,
+    "filament_saved_percent": 1.2103139800035043,
+    "time_saved": "2m 54s"
+  },
+  "GUI_verified": "OrcaSlicer main window opened in Preview; total estimate 56.32 g / 3h59m and actual toolpaths observed.",
+  "slicer_notice": "Sliced 3MF records generic bed_temperature_too_high_than_filament advisory at the requested 60 C bed temperature; imported generic PLA vitrification value is 60 C.",
+  "verified": true
+}
