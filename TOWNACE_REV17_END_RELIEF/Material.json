@@ -1,0 +1,14 @@
+{
+  "Bumper": {
+    "starting_volume_mm3": 81590.50958003882,
+    "revised_volume_mm3": 78812.07211958169,
+    "end_relief_mm3": 2037.6292424036073,
+    "other_relief_mm3": 740.8082180535275
+  },
+  "Wheel": {
+    "starting_volume_mm3": 96784.625148257,
+    "revised_volume_mm3": 95905.23729951544,
+    "end_relief_mm3": 0,
+    "other_relief_mm3": 879.3878487415495
+  }
+}

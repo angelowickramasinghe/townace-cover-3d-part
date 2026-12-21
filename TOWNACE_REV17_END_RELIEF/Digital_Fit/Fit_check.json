@@ -1,0 +1,19 @@
+{
+  "Wheel": {
+    "scan_edges": 4439,
+    "segment_crossings": 0,
+    "scan_samples": 4291,
+    "inside": 0,
+    "Front_plate_overlap_mm3": 0.0,
+    "Floor_plate_overlap_mm3": 0.0
+  },
+  "Bumper": {
+    "scan_edges": 3946,
+    "segment_crossings": 0,
+    "scan_samples": 3818,
+    "inside": 0,
+    "Front_plate_overlap_mm3": 0.0,
+    "Floor_plate_overlap_mm3": 0.0
+  },
+  "wheel_bumper_overlap_mm3": 0.0
+}
