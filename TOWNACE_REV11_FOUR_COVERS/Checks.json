@@ -1,0 +1,42 @@
+{
+  "wheel_max_inset_mm": 7.0,
+  "wheel_max_crown_lowering_mm": 19.736654661050093,
+  "mount_bearing_axial_shift_mm": 2.7,
+  "parts": {
+    "Right_Bumper_REV11": [
+      84.5155029296875,
+      177.95000457763672,
+      56.04948806762695
+    ],
+    "Right_Wheel_REV11": [
+      81.17086791992188,
+      198.85000610351562,
+      56.047569274902344
+    ],
+    "Left_Bumper_REV11": [
+      84.5155029296875,
+      177.95000457763672,
+      56.04948806762695
+    ],
+    "Left_Wheel_REV11": [
+      81.17086791992188,
+      198.85000610351562,
+      56.047569274902344
+    ]
+  },
+  "right_seam_intersection_mm3": 0.0,
+  "Front_wheel_overlap_mm3": 0.0,
+  "Floor_wheel_overlap_mm3": 0.0,
+  "Bumper_scan_check": {
+    "scan_edges_tested": 3852,
+    "crossings": 0,
+    "scan_points_tested": 3723,
+    "inside": 0
+  },
+  "Wheel_scan_check": {
+    "scan_edges_tested": 4397,
+    "crossings": 0,
+    "scan_points_tested": 4236,
+    "inside": 0
+  }
+}
