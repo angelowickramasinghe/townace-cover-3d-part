@@ -1,0 +1,12 @@
+import FreeCAD as A,FreeCADGui as G,Part,TechDraw,json,time
+R='/Users/angelowickramasinghe/Documents/ChatGPT/3D Part of VAN/release_v4'
+d=A.openDocument(R+'/Townace_CR26_Native_TechDraw.FCStd');v=d.FrontA;v.touch();d.recompute()
+for _ in range(100):
+ G.updateGui();time.sleep(.05)
+ if len(v.getVisibleEdges()):break
+out=[]
+for i in range(40):
+ try:
+  e=v.getEdgeByIndex(i);out.append([i,str(e.Curve),str(e.CenterOfMass)])
+ except Exception as e:out.append([i,str(e)])
+open(R+'/source/edge_probe.json','w').write(json.dumps(out,indent=2))

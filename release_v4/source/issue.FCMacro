@@ -1,0 +1,20 @@
+import FreeCAD as A,FreeCADGui as G,Part,TechDraw,TechDrawGui,time
+from pathlib import Path
+R=Path('/Users/angelowickramasinghe/Documents/ChatGPT/3D Part of VAN/release_v4')
+d=A.openDocument(str(R/'Townace_CR26_Native_TechDraw.FCStd'))
+for side in ['A','B']:
+ d.getObject('BottomLabel'+side).Y=183
+ d.getObject('FrontLabel'+side).X=121;d.getObject('FrontLabel'+side).Y=64;d.getObject('LeftLabel'+side).Y=64
+ axis=d.getObject('AxisView'+side)
+ for o in d.Objects:
+  if o.isDerivedFrom('TechDraw::DrawViewDimension') and o.Label=='Fastener pitch '+side+' (reference)':o.Y=125-float(axis.Y)
+for n in ['A','C']:
+ d.getObject('Section'+n).ViewObject.ShowSectionLine=True
+ d.getObject('SectionLabel'+n).Text=[n+'-'+n+' (X = '+('0' if n=='A' else '340')+')']
+d.SectionB.ViewObject.ShowSectionLine=True;d.SectionB.ViewObject.SectionLineColor=(0.,0.,0.)
+d.recompute()
+for i in range(1,7):
+ p=d.getObject('Sheet'+str(i));p.ViewObject.show();d.recompute()
+ for _ in range(10):G.updateGui();time.sleep(.1)
+ TechDrawGui.exportPageAsPdf(p,str(R/'drawings'/('Sheet_'+str(i).zfill(2)+'.pdf')))
+d.recompute();d.save();d.Sheet1.ViewObject.show();G.updateGui();(R/'source/issue.done').write_text('Issued')

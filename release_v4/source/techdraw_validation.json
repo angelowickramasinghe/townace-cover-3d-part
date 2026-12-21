@@ -1,0 +1,116 @@
+{
+  "pages": [
+    {
+      "name": "Sheet1",
+      "views": 15,
+      "projection": "First angle"
+    },
+    {
+      "name": "Sheet2",
+      "views": 15,
+      "projection": "First angle"
+    },
+    {
+      "name": "Sheet3",
+      "views": 10,
+      "projection": "First angle"
+    },
+    {
+      "name": "Sheet4",
+      "views": 8,
+      "projection": "First angle"
+    },
+    {
+      "name": "Sheet5",
+      "views": 8,
+      "projection": "First angle"
+    },
+    {
+      "name": "Sheet6",
+      "views": 4,
+      "projection": "First angle"
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "DimExtent",
+      "type": "DistanceX",
+      "format": "%.1f",
+      "state": "['Up-to-date']",
+      "references": "[(<DrawViewPart object>, ('',))]"
+    },
+    {
+      "name": "DimExtent001",
+      "type": "DistanceY",
+      "format": "%.1f",
+      "state": "['Up-to-date']",
+      "references": "[(<DrawViewPart object>, ('',))]"
+    },
+    {
+      "name": "DimExtent002",
+      "type": "DistanceY",
+      "format": "%.1f",
+      "state": "['Up-to-date']",
+      "references": "[(<DrawViewPart object>, ('',))]"
+    },
+    {
+      "name": "DimExtent003",
+      "type": "DistanceX",
+      "format": "(%.1f)",
+      "state": "['Up-to-date']",
+      "references": "[(<DrawViewPart object>, ('',))]"
+    },
+    {
+      "name": "DimExtent004",
+      "type": "DistanceX",
+      "format": "%.1f",
+      "state": "['Up-to-date']",
+      "references": "[(<DrawViewPart object>, ('',))]"
+    },
+    {
+      "name": "DimExtent005",
+      "type": "DistanceY",
+      "format": "%.1f",
+      "state": "['Up-to-date']",
+      "references": "[(<DrawViewPart object>, ('',))]"
+    },
+    {
+      "name": "DimExtent006",
+      "type": "DistanceY",
+      "format": "%.1f",
+      "state": "['Up-to-date']",
+      "references": "[(<DrawViewPart object>, ('',))]"
+    },
+    {
+      "name": "DimExtent007",
+      "type": "DistanceX",
+      "format": "(%.1f)",
+      "state": "['Up-to-date']",
+      "references": "[(<DrawViewPart object>, ('',))]"
+    },
+    {
+      "name": "DimExtent008",
+      "type": "DistanceX",
+      "format": "%.0f",
+      "state": "['Up-to-date']",
+      "references": "[(<DrawViewPart object>, ('',))]"
+    },
+    {
+      "name": "DimExtent009",
+      "type": "DistanceY",
+      "format": "%.0f",
+      "state": "['Up-to-date']",
+      "references": "[(<DrawViewPart object>, ('',))]"
+    },
+    {
+      "name": "DimExtent010",
+      "type": "DistanceX",
+      "format": "%.1f",
+      "state": "['Up-to-date']",
+      "references": "[(<DrawViewPart object>, ('',))]"
+    }
+  ],
+  "model_revision": "3 unchanged",
+  "drawing_revision": "4",
+  "status": "Prototype - not approved"
+}

@@ -1,0 +1,12 @@
+import FreeCAD as A, FreeCADGui as G,Part,TechDraw,TechDrawGui,json,traceback
+R='/Users/angelowickramasinghe/Documents/ChatGPT/3D Part of VAN/release_v4'
+try:
+ d=A.newDocument('TDProbe');s=d.addObject('Part::Feature','Shape');s.Shape=Part.read(R+'/../release_v3/models/Cover_A_Smooth_Reference.step')
+ p=d.addObject('TechDraw::DrawPage','Page');t=d.addObject('TechDraw::DrawSVGTemplate','Template');t.Template='/Applications/FreeCAD.app/Contents/Resources/share/Mod/TechDraw/Templates/ISO/A4_Landscape_ISO5457_minimal.svg';p.Template=t
+ v=d.addObject('TechDraw::DrawViewPart','Front');v.Source=[s];p.addView(v);v.Direction=A.Vector(0,0,1);v.XDirection=A.Vector(1,0,0);v.ScaleType='Custom';v.Scale=.5;v.X=115;v.Y=95
+ d.recompute();G.updateGui();before=set(d.Objects);TechDraw.makeExtentDim(v,[],0);dm=list(set(d.Objects)-before)[0];dm.X=0;dm.Y=-25;dm.FormatSpec='%.1f'
+ n=d.addObject('TechDraw::DrawViewAnnotation','Note');n.Text=['TEST NOTE'];n.TextSize=3.5;p.addView(n);n.X=50;n.Y=60
+ d.recompute();G.updateGui();p.ViewObject.show();G.updateGui()
+ out={'viewprops':v.ViewObject.PropertiesList,'dimprops':dm.ViewObject.PropertiesList,'dimdata':[(k,str(getattr(dm,k))) for k in dm.PropertiesList],'noteprops':n.ViewObject.PropertiesList,'viewmethods':[k for k in dir(v) if any(x in k.lower() for x in ['vertex','edge','project','center'])]}
+ open(R+'/source/probe.json','w').write(json.dumps(out,indent=2));TechDrawGui.exportPageAsPdf(p,R+'/drawings/probe.pdf');d.saveAs(R+'/source/probe.FCStd');open(R+'/source/probe.done','w').write('done')
+except:open(R+'/source/probe.error','w').write(traceback.format_exc())

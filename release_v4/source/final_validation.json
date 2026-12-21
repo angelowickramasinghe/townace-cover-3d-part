@@ -1,0 +1,13 @@
+{
+  "native_pages": 6,
+  "native_section_views": 3,
+  "native_dimension_objects": 11,
+  "pdf_pages": 6,
+  "paper": "A4 landscape",
+  "checked_dimensions_mm": [
+    371.0,
+    339.4
+  ],
+  "empty_qt_color_operators_removed": 6,
+  "status": "prototype - physical fit unverified"
+}

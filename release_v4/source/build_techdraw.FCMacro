@@ -1,0 +1,177 @@
+import FreeCAD as A, FreeCADGui as G, Part, TechDraw, TechDrawGui
+from FreeCAD import Vector as V
+from pathlib import Path
+import json,re,traceback,time
+R=Path('/Users/angelowickramasinghe/Documents/ChatGPT/3D Part of VAN/release_v4');OLD=R.parent/'release_v3'
+try:
+ raw=Path('/Applications/FreeCAD.app/Contents/Resources/share/Mod/TechDraw/Templates/ISO/A4_Landscape_ISO5457_minimal.svg').read_text()
+ raw=re.sub(r' freecad:autofill="[^"]*"','',raw).replace('style="font-size:5px;','style="font-size:3.5px;')
+ # Explicit white paper; preserve FreeCAD ISO border, zones and first-angle symbol.
+ k=raw.index('>',raw.index('<svg'))+1;raw=raw[:k]+'\n<rect x="0" y="0" width="297" height="210" fill="white"/>\n'+raw[k:]
+ (R/'source/A4_ISO_Template.svg').write_text(raw)
+ d=A.newDocument('Townace_TechDraw_Rev4');d.Label='Townace CR26 - Native TechDraw - Rev 4'
+ src=A.openDocument(str(OLD/'models/Townace_CR26_Pair_Construction.FCStd'))
+ A.setActiveDocument(d.Name)
+ shapes={}
+ for name in ['SideA','SideB','CapA0','CapA1','CapB0','CapB1']:
+  o=d.addObject('Part::Feature',name);o.Shape=Part.read(str(OLD/'models'/('Cover_'+name[-1]+'_Smooth_Reference.step'))) if name.startswith('Side') else src.getObject(name).Shape.copy();o.ViewObject.Visibility=False;shapes[name]=o
+ pages=[];dims=[]
+ def note(p,name,lines,x,y,size=3,width=250):
+  o=d.addObject('TechDraw::DrawViewAnnotation',name);p.addView(o);o.Text=lines;o.Font='osifont';o.TextSize=size;o.TextColor=(0.,0.,0.);o.MaxWidth=width;o.X=x;o.Y=y;return o
+ def page(i,title,scale,material):
+  p=d.addObject('TechDraw::DrawPage','Sheet'+str(i));p.Label=f'{i:02d} - {title}';p.ProjectionType='First angle';p.Scale=.5
+  t=d.addObject('TechDraw::DrawSVGTemplate','Template'+str(i));t.Template=str(R/'source/A4_ISO_Template.svg');p.Template=t
+  vals={k:'' for k in t.EditableTexts};vals.update(title=title,drawing_number='TC-CR26-TD-'+str(i).zfill(2),revision_index='4',date_of_issue='2026-10-16',sheet_number=f'{i} / 6',language_code='EN',creator='CAD reconstruction',approval_person='NOT APPROVED',document_type='Prototype drawing',scale=scale,general_tolerances='NOT ASSIGNED',part_material=material,legal_owner_1='TOWNACE CR26',legal_owner_2='FIT CHECK',legal_owner_3='REQUIRED')
+  t.EditableTexts=vals;pages.append(p)
+  note(p,'Header'+str(i),[title.upper()+'  /  DIMENSIONS IN mm'],151,191,3.5)
+  return p
+ def view(p,name,obj,x,y,scale,di,xd):
+  o=d.addObject('TechDraw::DrawViewPart',name);o.Source=[obj];p.addView(o);o.Direction=V(*di);o.XDirection=V(*xd);o.ScaleType='Custom';o.Scale=scale;o.X=x;o.Y=y;o.HardHidden=False;o.SeamVisible=False;o.SmoothVisible=True;o.ViewObject.LineWidth=.35;o.ViewObject.HiddenWidth=.18;o.ViewObject.FaceColor=(1.,1.,1.);o.ViewObject.FaceTransparency=100;o.ViewObject.ArcCenterMarks=False;o.ViewObject.CenterScale=1.;return o
+ def style(dm):
+  dm.ViewObject.Font='osifont';dm.ViewObject.Fontsize=3.5;dm.ViewObject.LineWidth=.18;dm.ViewObject.Arrowsize=2.5;dm.ViewObject.Color=(0.,0.,0.);dm.ShowUnits=False;dims.append(dm)
+  try:dm.ViewObject.StandardAndStyle='ISO Oriented'
+  except:pass
+ def ready(v):
+  for _ in range(150):
+   d.recompute();G.updateGui()
+   if len(v.getVisibleEdges()):return
+   time.sleep(.1)
+  raise RuntimeError("Projection not ready: "+v.Name)
+ def extent(v,axis,x,y,fmt='%.1f'):
+  ready(v);before=set(d.Objects);TechDraw.makeExtentDim(v,[],axis);dm=next(o for o in set(d.Objects)-before if o.isDerivedFrom('TechDraw::DrawViewDimension'));dm.X=x;dm.Y=y;dm.FormatSpec=fmt;style(dm);return dm
+ fronts={}
+ for i,side in [(1,'A'),(2,'B')]:
+  p=page(i,'Cover '+side+' - arrangement','1:2; ISO 1:5','ASA / BLACK')
+  f=view(p,'Front'+side,shapes['Side'+side],121,98,.5,(0,0,1),(1,0,0));fronts[side]=f
+  b=view(p,'Bottom'+side,shapes['Side'+side],121,153,.5,(0,-1,0),(1,0,0))
+  l=view(p,'Left'+side,shapes['Side'+side],251,98,.5,(-1,0,0),(0,0,1))
+  iso=view(p,'Iso'+side,shapes['Side'+side],248,151,.2,(1,-.8,1.2),(1,0,-1/1.2));iso.Scale=.2
+  note(p,'IsoScale'+side,['ISOMETRIC  1:5'],248,174,2.5,70)
+  note(p,'BottomLabel'+side,['BOTTOM VIEW'],116,123,2.5,90)
+  note(p,'FrontLabel'+side,['FRONT VIEW'],116,70,2.5,90)
+  note(p,'LeftLabel'+side,['LEFT VIEW'],251,70,2.5,60)
+  extent(f,0,0,-23,'%.1f');extent(f,1,101,0,'%.1f');extent(b,1,-97,0,'%.1f')
+  # Separate native datum-axis view supplies the centre-to-centre reference dimension.
+  # Its endpoints are the same design fastener axes used to create the cover mounts.
+  lo,hi=(0.,339.3656) if side=='A' else (3.6344,343.)
+  axis=d.addObject('Part::Feature','FastenerAxes'+side);axis.Shape=Part.makeLine(V(lo,0,0),V(hi,0,0));axis.ViewObject.Visibility=False
+  center=f.getGeometricCenter()
+  ax=view(p,'AxisView'+side,axis,float(f.X)+(0.5*(lo+hi)-center.x)*.5,float(f.Y)-center.y*.5,.5,(0,0,1),(1,0,0))
+  ready(ax);ax.ViewObject.LineWidth=.18;ax.formatGeometricEdge(0,4,.18,(0.,0.,0.),True)
+  dm=extent(ax,0,0,120-float(ax.Y),'(%.1f)');dm.Label='Fastener pitch '+side+' (reference)'
+  note(p,'Notes'+side,[
+   'FIRST-ANGLE PROJECTION; mm.',
+   'Smooth CAD dimensions shown.',
+   'Wall 3 nominal; grain 0.25 max.',
+   'Finished depth: 91.8 max.',
+   '(339.4): scan-derived reference.',
+   'Verify mounting pitch on vehicle.',
+   'Side '+side+(': scan reconstruction.' if side=='A' else ': mirrored, fit unverified.')],63,36,2.5,80)
+  # Extra projection scale is explicitly corrected in title block.
+  vals=p.Template.EditableTexts;vals['scale']='1:2; ISO 1:5';p.Template.EditableTexts=vals
+ # Section sheet: actual TechDraw section views, cutting indicators on source Front A.
+ p=page(3,'Shell sections and controls','1:1','ASA / BLACK')
+ for n,x,px in [('A',0,61),('B',155,150),('C',340,239)]:
+  fronts['A'].ViewObject.ShowSectionLine=True
+  s=d.addObject('TechDraw::DrawViewSection','Section'+n);p.addView(s);s.BaseView=fronts['A'];s.Source=[shapes['SideA']];s.SectionNormal=V(1,0,0);s.SectionOrigin=V(x,0,0);s.SectionDirection='Aligned';s.Direction=V(1,0,0);s.XDirection=V(0,0,-1);s.SectionSymbol=n;s.ScaleType='Custom';s.Scale=1;s.X=px;s.Y=145;s.CutSurfaceDisplay='PatHatch';s.FileGeomPattern='/Applications/FreeCAD.app/Contents/Resources/share/Mod/TechDraw/PAT/FCPAT.pat';s.NameGeomPattern='Diagonal4';s.HatchScale=.5;s.ViewObject.ShowSectionLine=True;s.ViewObject.IncludeCutLine=True;s.ViewObject.FaceColor=(1.,1.,1.);s.ViewObject.FaceTransparency=100;s.ViewObject.LineWidth=.35;s.ViewObject.HiddenWidth=.18
+  note(p,'SectionLabel'+n,[n+'-'+n+'  (X = '+str(x)+')'],px,108,3,80)
+ # Coordinate schedule is editable native text, not a raster image.
+ stations=json.load(open(OLD/'source/design_parameters.json'))['stations']
+ note(p,'StationHead',['LOFT STATIONS - SIDE A','X / TOP Y / FRONT Z / BOTTOM Y'],72,94,3,104)
+ rows=['%6.0f  / %5.0f  / %6.0f  / %6.0f'%tuple(r) for r in stations]
+ n=note(p,'StationValues',rows,69,61,2.5,95);n.Font='Courier'
+ note(p,'SectionNotes',[
+ 'Section cuts are generated from the smooth solid.',
+ 'Shell nominal thickness: 3.0. Rear return Z = -16.',
+ 'Coordinates: X along part; Y up; Z outward.',
+ 'Origin X=0, Y=0: wheel-end fastener axis.',
+ 'Control stations define the smooth loft.',
+ 'Freeform intermediate shape is defined by CAD.',
+ 'Side B: xB=343-xA; yB=yA; zB=zA.',
+ ],198,77,2.5,163)
+ # Mounting detail from native tab/slot design dimensions; isolated for readability.
+ p=page(4,'Mounting interfaces','2:1 / ISO 1:1','ASA / BLACK')
+ tab=Part.makeBox(22,29,4,V(-11,-18,12));slot=Part.makeCylinder(3.5,8,V(-2.5,0,10)).fuse(Part.makeCylinder(3.5,8,V(2.5,0,10))).fuse(Part.makeBox(5,7,8,V(-2.5,-3.5,10)))
+ o=d.addObject('Part::Feature','MountDetail');o.Shape=tab.cut(slot);o.ViewObject.Visibility=False
+ f=view(p,'MountFront',o,66,137,2,(0,0,1),(1,0,0));extent(f,0,0,39,'%.0f');extent(f,1,-32,0,'%.0f')
+ view(p,'MountIso',o,130,140,1,(1,-1,1),(1,0,-1))
+ note(p,'MountCallouts',['SLOT 12 x 7 THROUGH','4 THICK; AXIS 18 ABOVE LOWER EDGE','2 EARS PER COVER; DETAIL ISOLATED'],70,90,2.7,100)
+ note(p,'MountCoordinates',[
+ 'FASTENER AXES (mm)',
+ '                 SIDE A X     SIDE B X     Y    REAR Z',
+ 'Wheel             0.00       343.00       0      12',
+ 'Bumper          339.37         3.63       0      16',
+ '',
+ '2 x diameter 18 tool-access openings in outer face.',
+ 'Gussets: 2 per ear; 2 thick x 12 high; Y=-12 to 0.',
+ 'Ribs: X=74,154,224,285; 2.4 thick x 4 high.',
+ '5 drain slots: 8 x 4; X=48,108,188,258,314.',
+ 'End cheeks: 2.5 thick x 4 high; trimmed to envelope.'
+ ],214,134,2.6,140)
+ note(p,'MountNotes',[
+ 'Fastener pitch (339.4) REF. Scan-derived positions; thread size is unknown.',
+ 'Screw length, spacer stack and washer selection require a physical mounting test.',
+ 'Do not drill the vehicle to compensate for unverified fit.'
+ ],161,72,2.8,235)
+ # Cap drawing.
+ p=page(5,'Access caps and graining','2:1 / ISO 2:1','CAPS: TPU 95A / BLACK')
+ cap=shapes['CapA0'];v=view(p,'CapFront',cap,63,149,2,(0,0,1),(1,0,0));extent(v,0,0,31,'%.1f')
+ view(p,'CapSide',cap,135,149,2,(1,0,0),(0,0,1));view(p,'CapIso',cap,220,148,2,(1,-1,1.2),(1,0,-1/1.2))
+ note(p,'CapViewLabel',['A-WHEEL SHOWN. USE MATCHING A/B, WHEEL/BUMPER FILE.'],158,109,3,255)
+ note(p,'CapSizes',[
+ 'HEAD: diameter 22; thickness 2 along Z.',
+ 'STEM: diameter 17.4 outside / 12.4 inside.',
+ 'BEAD: diameter 18.6 on the two upper legs.',
+ '4 flex slots, width 1.2; stem depth 6.',
+ 'Bead depth behind skin: 3.5 to 4.9.',
+ 'Head standoff 0.35; nominal bead clearance 0.50.',
+ 'Cap head follows the cover surface.'
+ ],87,83,2.7,128)
+ note(p,'GrainNotes',[
+ 'EXTERIOR GRAIN: raised pebble texture.',
+ 'Height 0.25 max; characteristic pitch about 1.5.',
+ 'Grain is mesh geometry; smooth CAD views omit it.',
+ 'No Ra value is specified for this decorative pattern.',
+ 'Grain sample: 40 x 25 x 3 base + raised texture.',
+ 'Fit interfaces remain smooth.',
+ 'Test TPU cap insertion, removal and pull-out force.'
+ ],218,83,2.7,128)
+ # Manufacturing / dimension schedule, fully native annotations.
+ p=page(6,'Drawing and fabrication notes','NTS','ASA COVER / TPU CAPS')
+ note(p,'Standards',[
+ 'DRAWING CONVENTIONS',
+ 'A4 landscape; FreeCAD ISO 5457 template and ISO 7200 title fields.',
+ 'First-angle projection (ISO 5456-2 convention); symbol in title area.',
+ 'ISO-style dimensions: mm, closed arrows, 3.5 mm text, no repeated units.',
+ 'Visible lines 0.35 mm; dimension / hidden lines 0.18 mm.',
+ 'Parentheses identify reference dimensions. Drawings are prototype status.',
+ 'No blanket ISO 2768 tolerance or manufacturing approval is claimed.',
+ 'CAD controls freeform geometry. Do not obtain dimensions by scaling paper.'
+ ],154,163,3,250)
+ note(p,'PrintNotes',[
+ 'FABRICATION STARTING SETUP',
+ 'Enclosed 350 x 350 x 350 printer; 0.4 nozzle; 1.75 filament.',
+ 'Black ASA covers; black TPU 95A caps. Use calibrated filament profiles.',
+ '0.16 layers; 6 perimeters; 6 top/bottom layers; 30% gyroid; 8 brim.',
+ 'Use the 45-degree STL files. One full cover per build; verify supports.',
+ 'Print grain sample, two end tests PER SIDE, caps and spacing gauge first.',
+ 'Confirm both sides physically before printing the full pair.',
+ 'Geometry unchanged from Rev 3. This revision replaces drawing presentation.'
+ ],154,111,3,250)
+ note(p,'ReleaseNotes',[
+ 'RELEASE LIMITATIONS',
+ 'Not OEM-certified. Scan scale and opposite-side symmetry are unverified.',
+ 'Manufacturing tolerances, hardware stack and retention remain to be proven.',
+ 'Engineering approval: NOT APPROVED. Physical fit verification is outstanding.'
+ ],154,72,2.7,250)
+ d.recompute();G.updateGui()
+ # ISO template uses 3.5 mm nominal dimension lettering; explicit black on white.
+ report={'pages':[],'dimensions':[],'model_revision':'3 unchanged','drawing_revision':'4','status':'Prototype - not approved'}
+ for dm in dims:report['dimensions'].append({'name':dm.Name,'type':dm.Type,'format':dm.FormatSpec,'state':str(dm.State),'references':str(dm.References2D)})
+ for i,p in enumerate(pages,1):
+  p.ViewObject.show();G.updateGui();d.recompute();G.updateGui();TechDrawGui.exportPageAsPdf(p,str(R/'drawings'/('Sheet_'+str(i).zfill(2)+'.pdf')));report['pages'].append({'name':p.Name,'views':len(p.Views),'projection':str(p.ProjectionType)})
+ for o in shapes.values():o.ViewObject.Visibility=False
+ d.recompute();d.saveAs(str(R/'Townace_CR26_Native_TechDraw.FCStd'))
+ pages[0].ViewObject.show();G.updateGui()
+ (R/'source/techdraw_validation.json').write_text(json.dumps(report,indent=2));(R/'source/build.done').write_text('SUCCESS')
+except:(R/'source/build.error').write_text(traceback.format_exc())

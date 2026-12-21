@@ -1,0 +1,9 @@
+import FreeCAD as A,FreeCADGui as G,Part,TechDraw,TechDrawGui,json,time
+from pathlib import Path
+R=Path('/Users/angelowickramasinghe/Documents/ChatGPT/3D Part of VAN/release_v4')
+d=A.openDocument(str(R/'Townace_CR26_Native_TechDraw.FCStd'))
+d.SectionNotes.Text=list(d.SectionNotes.Text)[:-2]
+for i in range(1,7):
+ p=d.getObject('Sheet'+str(i));p.ViewObject.show();d.recompute();G.updateGui();time.sleep(.2);G.updateGui();TechDrawGui.exportPageAsPdf(p,str(R/'drawings'/('Sheet_'+str(i).zfill(2)+'.pdf')))
+d.recompute();d.save();d.Sheet1.ViewObject.show();G.updateGui()
+(R/'source/finalized.txt').write_text('Finished 2026-10-16; six native pages exported.\n')

@@ -1,0 +1,11 @@
+import FreeCAD as A,FreeCADGui as G,Part,TechDraw,TechDrawGui,time
+from pathlib import Path
+R=Path('/Users/angelowickramasinghe/Documents/ChatGPT/3D Part of VAN/release_v4')
+d=A.openDocument(str(R/'Townace_CR26_Native_TechDraw.FCStd'))
+d.Sheet3.ViewObject.show()
+for s in [d.SectionA,d.SectionB,d.SectionC]:s.touch();s.ViewObject.ShowSectionLine=True
+d.recompute()
+for _ in range(30):G.updateGui();time.sleep(.1)
+d.Sheet1.ViewObject.show();d.FrontA.touch();d.recompute()
+for _ in range(30):G.updateGui();time.sleep(.1)
+TechDrawGui.exportPageAsPdf(d.Sheet1,str(R/'drawings/Sheet_01.pdf'));d.save();(R/'source/refresh.done').write_text('done')
