@@ -1,0 +1,28 @@
+import FreeCAD as A,FreeCADGui as G,Part,Mesh,json,time
+from FreeCAD import Vector as V
+from pathlib import Path
+R=Path('/Users/angelowickramasinghe/Documents/ChatGPT/3D Part of VAN/COVER_B_BUMPER_REV4_RIGHT');W=R.parent
+try:
+ d=A.newDocument('Right_Bumper_Body_Line_Revision4');d.Label='RIGHT bumper REV4 - body-following upper return'
+ def ob(n,p,c,t=0):
+  o=d.addObject('Mesh::Feature',n);o.Mesh=Mesh.Mesh(str(p));o.ViewObject.ShapeColor=c;o.ViewObject.Transparency=t
+  if 'Shaded' in o.ViewObject.listDisplayModes():o.ViewObject.DisplayMode='Shaded'
+  return o
+ scan=ob('RIGHT_Original_Scan',W/'RIGHT_SIDE_SCAN_REVIEW/models/RIGHT_SIDE_Original_Scan.stl',(.65,.68,.71),0)
+ wheel=ob('Printed_Wheel_UNCHANGED',W/'RIGHT_SIDE_SCAN_REVIEW/models/B_Wheel_DISPLAY.stl',(.12,.4,.7),0)
+ old=ob('OLD_Bumper_REV3_HIDDEN',R/'source/Bumper_REV3_DISPLAY.stl',(.95,.45,.1),0)
+ new=ob('NEW_Bumper_REV4',R/'source/Bumper_REV4_DISPLAY.stl',(.95,.45,.1),0)
+ new.ViewObject.Visibility=False
+ info=d.addObject('App::FeaturePython','Read_First')
+ for k,v in {'Change':'Added scan-following upper return; seam, pins, mount and outer grained face retained','Scan':'Actual RIGHT survey, not mirrored','FitStatus':'Current B candidate placement retained. Wheel-side interference still unresolved. This correction closes orange body-line gap only.','Display':'Display mesh simplified 0.15 mm; print STL defines full-resolution part','Clearance':'1.5 mm Z gap at profile controls; see Validation.json for dense check'}.items():info.addProperty('App::PropertyString',k);setattr(info,k,v)
+ def sync():
+  for _ in range(12):G.updateGui();time.sleep(.05)
+ def view(n):
+  G.activeDocument().activeView().setCameraOrientation(A.Rotation(V(1,0,0),-90).Q);G.activeDocument().activeView().fitAll();sync();G.activeDocument().activeView().saveImage(str(R/'views'/n),1800,1100,'White')
+ view('01_Before_Top.png');old.ViewObject.Visibility=False;new.ViewObject.Visibility=True;view('02_After_Top.png')
+ G.activeDocument().activeView().setCameraOrientation(A.Rotation(V(1,0,0),-65).Q);G.activeDocument().activeView().fitAll();sync();G.activeDocument().activeView().saveImage(str(R/'views/03_After_Oblique.png'),1800,1100,'White')
+ # Preserve a native CAD return and the original scan coordinate frame.
+ lip=d.addObject('Part::Feature','BodyLineReturnCAD');lip.Shape=Part.read(str(R/'assembly/Body_Line_Return.step'));lip.ViewObject.Visibility=False;lip.Label='New scan-following return - STEP solid, hidden'
+ d.recompute();d.saveAs(str(R/'Cover_B_Bumper_REV4_RIGHT_Fit.FCStd'));(R/'source/show.done').write_text('Saved')
+except:
+ import traceback;(R/'source/show.error').write_text(traceback.format_exc())

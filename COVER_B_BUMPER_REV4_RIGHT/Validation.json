@@ -1,0 +1,38 @@
+{
+  "frame": "original unmirrored RIGHT scan; current B candidate translation retained",
+  "printer": {
+    "watertight": true,
+    "consistent_winding": true,
+    "components": 1,
+    "zero_area_faces": 0,
+    "size_mm": [
+      91.77383422851562,
+      177.95000457763672,
+      56.33857727050781
+    ],
+    "fits_Ender_with_6mm_brim": true
+  },
+  "old_volume_mm3": 64594.32720847356,
+  "new_volume_mm3": 72590.91192860686,
+  "volume_increase_percent": 12.379701230302931,
+  "wheel_overlap_mm3": 0.0,
+  "added_return_volume_mm3": 8854.671779672854,
+  "clearance_definition": "1.5 mm in Z at sampled body-profile controls, not a global normal clearance guarantee",
+  "print_rotation": "already long-axis along Y, no further -90 rotation required",
+  "additional_notes": "Printed wheel half unchanged. Its previously detected body interference is NOT resolved by this bumper-only revision.",
+  "plate_front_overlap_mm3": 0.0,
+  "plate_floor_overlap_mm3": 0.0,
+  "cap_overlap_mm3": 0.0,
+  "scan_points_near_return_tested": 827,
+  "scan_points_inside_added_return": 0,
+  "change_type": "additive-only body-following upper return; no seam, pin, hole or mount coordinates moved",
+  "global_fit": "UNVERIFIED: candidate pose; no actual print seating measurement; printed wheel interference remains",
+  "added_return_scan_edges_tested": 923,
+  "added_return_scan_edge_crossings": 0,
+  "dense_profile_clearance_samples": 995,
+  "dense_profile_Z_clearance_range_mm": [
+    1.358656372992968,
+    6.000277477365422
+  ],
+  "export_simplification_tolerance_mm": 0.001
+}
