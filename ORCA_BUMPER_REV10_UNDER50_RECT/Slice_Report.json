@@ -1,0 +1,54 @@
+{
+  "engine": "OrcaSlicer 2.4.2",
+  "time_estimate": "3h 40m 2s",
+  "filament_g": 47.93,
+  "filament_mm": 16070.74,
+  "print_extrusion_XY_bounds_mm": [
+    [
+      64.589,
+      19.25
+    ],
+    [
+      152.326,
+      200.75
+    ]
+  ],
+  "max_print_Z_mm": 56.04,
+  "role_extrusion_grams_approx": {
+    "Brim": 0.4491023160091518,
+    "Support interface": 0.5449090543636158,
+    "Support": 0.6711791658401236,
+    "Inner wall": 18.043683972762867,
+    "Outer wall": 13.181659568362221,
+    "Bottom surface": 0.6305277912704068,
+    "Overhang wall": 0.22404023235811044,
+    "Internal solid infill": 5.7885420211586975,
+    "Bridge": 0.19210547807865702,
+    "Sparse infill": 6.250811309081243,
+    "Internal Bridge": 1.0272981441776232,
+    "Top surface": 0.8384382764926246
+  },
+  "max_nominal_flow_mm3_s": 13.020171886637083,
+  "requested_global_settings_verified": {
+    "sparse_infill_density": "5%",
+    "wall_loops": 2,
+    "sparse_infill_pattern": "rectilinear"
+  },
+  "local_settings": "Focused mount bearing 5 walls/100%; side webs, joint bolt pads and pins 4 walls with rectilinear infill; see Modifiers.json",
+  "under_50g_including_support_and_brim": true,
+  "margin_below_50g": 2.07,
+  "previous_REV9_total_g": 56.32,
+  "saving_from_REV9_g": 8.39,
+  "saving_percent": 14.897017045454545,
+  "GUI_verified": "OrcaSlicer Preview observed: 47.93 g total, 16.07 m filament, 3h40m, 46.72 g model including brim and 1.21 g supports/interfaces.",
+  "density_assumption_g_cm3": 1.24,
+  "geometry": "Exact REV9 lightened STL retained; only process settings and reinforcement modifiers changed.",
+  "selected_process": {
+    "top_layers": 3,
+    "bottom_layers": 2,
+    "normal_snug_support_threshold_deg": 30,
+    "support_spacing_mm": 5,
+    "brim_mm": 4,
+    "local_modifiers": 8
+  }
+}

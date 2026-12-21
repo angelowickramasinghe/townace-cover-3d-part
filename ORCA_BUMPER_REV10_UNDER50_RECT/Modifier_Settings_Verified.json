@@ -1,0 +1,74 @@
+[
+  {
+    "name": "MOUNT bearing - 5walls solid",
+    "matrix": "1 0 0 -6.0077552795410156 0 1 0 -71.340599060058594 0 0 1 -13.024744033813477 0 0 0 1",
+    "detect_narrow_internal_solid_infill": "1",
+    "ensure_vertical_shell_thickness": "ensure_all",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "rectilinear",
+    "wall_loops": "5"
+  },
+  {
+    "name": "MOUNT left rib - 4walls 35pct",
+    "matrix": "1 0 0 11.742244720458984 0 1 0 -83.840599060058594 0 0 1 -11.524744033813477 0 0 0 1",
+    "detect_narrow_internal_solid_infill": "1",
+    "ensure_vertical_shell_thickness": "ensure_all",
+    "sparse_infill_density": "35%",
+    "sparse_infill_pattern": "rectilinear",
+    "wall_loops": "4"
+  },
+  {
+    "name": "MOUNT right rib - 4walls 35pct",
+    "matrix": "1 0 0 11.742244720458984 0 1 0 -58.840599060058594 0 0 1 -11.524744033813477 0 0 0 1",
+    "detect_narrow_internal_solid_infill": "1",
+    "ensure_vertical_shell_thickness": "ensure_all",
+    "sparse_infill_density": "35%",
+    "sparse_infill_pattern": "rectilinear",
+    "wall_loops": "4"
+  },
+  {
+    "name": "JOINT floor bolt pads - 4walls solid",
+    "matrix": "1 0 0 -26.257755279541016 0 1 0 71.059402465820312 0 0 1 -24.524744033813477 0 0 0 1",
+    "detect_narrow_internal_solid_infill": "1",
+    "ensure_vertical_shell_thickness": "ensure_all",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "rectilinear",
+    "wall_loops": "4"
+  },
+  {
+    "name": "JOINT front lower bolt pad - 4walls solid",
+    "matrix": "1 0 0 38.742244720458984 0 1 0 71.059402465820312 0 0 1 -2.0247440338134766 0 0 0 1",
+    "detect_narrow_internal_solid_infill": "1",
+    "ensure_vertical_shell_thickness": "ensure_all",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "rectilinear",
+    "wall_loops": "4"
+  },
+  {
+    "name": "JOINT front upper bolt pad - 4walls solid",
+    "matrix": "1 0 0 38.742244720458984 0 1 0 71.059402465820312 0 0 1 11.975255966186523 0 0 0 1",
+    "detect_narrow_internal_solid_infill": "1",
+    "ensure_vertical_shell_thickness": "ensure_all",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "rectilinear",
+    "wall_loops": "4"
+  },
+  {
+    "name": "PIN lower boss - 4walls 35pct",
+    "matrix": "1 0 0 1.7422447204589844 0 1 0 80.659400939941406 0 0 1 -20.024744033813477 0 0 0 1",
+    "detect_narrow_internal_solid_infill": "1",
+    "ensure_vertical_shell_thickness": "ensure_all",
+    "sparse_infill_density": "35%",
+    "sparse_infill_pattern": "rectilinear",
+    "wall_loops": "4"
+  },
+  {
+    "name": "PIN upper boss - 4walls 35pct",
+    "matrix": "1 0 0 13.742244720458984 0 1 0 80.659400939941406 0 0 1 -20.024744033813477 0 0 0 1",
+    "detect_narrow_internal_solid_infill": "1",
+    "ensure_vertical_shell_thickness": "ensure_all",
+    "sparse_infill_density": "35%",
+    "sparse_infill_pattern": "rectilinear",
+    "wall_loops": "4"
+  }
+]
