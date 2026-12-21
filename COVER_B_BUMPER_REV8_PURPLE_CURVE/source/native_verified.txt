@@ -1,0 +1,1 @@
+Exact native mesh and current assembly STL match at 0.00001 mm coordinate precision.

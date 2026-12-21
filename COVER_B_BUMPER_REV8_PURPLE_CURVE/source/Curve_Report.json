@@ -1,0 +1,22 @@
+{
+  "change": "Approximate purple-guide profile with continuous position, tangent and curvature at both ends",
+  "changed_X_mm": [
+    35.0,
+    153.5
+  ],
+  "screenshot_guide_Z_bias_mm": 1.5,
+  "screenshot_guide_bias_reason": "Approximate central/inner marked edge offset to outer-wall profile; fit constrained by unchanged endpoint and scan clearance. Not a recovered physical dimension.",
+  "max_additional_inward_vs_REV7_mm": 8.975799703675577,
+  "min_outer_profile_scan_Z_clearance_mm": 5.4949448851627665,
+  "joint_top_preserved_from_X_mm": 153.5,
+  "lower_join_bay_preserved_from_X_mm": 133.5,
+  "lower_join_bay_protection_Y_mm": 30,
+  "profile_end_residuals": [
+    0.0,
+    -3.677613769070831e-16,
+    -5.2475385148298415e-17,
+    0.0,
+    1.7486012637846216e-15,
+    -1.0733601507606494e-15
+  ]
+}
