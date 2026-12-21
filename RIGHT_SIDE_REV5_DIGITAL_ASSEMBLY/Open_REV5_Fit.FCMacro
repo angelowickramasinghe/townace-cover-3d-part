@@ -1,0 +1,29 @@
+import FreeCAD as A,FreeCADGui as G,Mesh,Part,time,json
+from pathlib import Path
+from FreeCAD import Vector as V
+W=Path('/Users/angelowickramasinghe/Documents/ChatGPT/3D Part of VAN');R=W/'RIGHT_SIDE_REV5_DIGITAL_ASSEMBLY'
+try:
+ d=A.openDocument(str(W/'COVER_B_BUMPER_REV5_RESHAPED/Cover_B_Bumper_REV5_RESHAPED_Fit.FCStd'));d.Label='RIGHT van mounting area + REV5 bumper - DIGITAL FIT'
+ scan=d.RIGHT_Original_Scan;new=d.NEW_Bumper_REV5;wheel=d.Printed_Wheel_UNCHANGED
+ d.OLD_Bumper_REV3_HIDDEN.ViewObject.Visibility=False
+ scan.ViewObject.Transparency=65;new.ViewObject.Transparency=0;wheel.ViewObject.Transparency=0
+ new.Label='REV5 reshaped bumper - ORANGE';wheel.Label='Already printed wheel half reference - BLUE';scan.Label='RIGHT mounting area - original scan, GREY'
+ # Actual export geometry is included separately for exact inspection; lightweight display objects stay visible.
+ group=d.addObject('App::DocumentObjectGroup','FullResolution');group.Label='Full resolution meshes - hidden (no display simplification)'
+ for name,path in [('Exact_REV5_Bumper',W/'COVER_B_BUMPER_REV5_RESHAPED/assembly/Cover_B_Bumper_REV5_RIGHT_SCAN_FRAME.stl'),('Exact_Wheel_Reference',W/'RIGHT_SIDE_SCAN_REVIEW/models/B_Wheel_RIGHT_CANDIDATE_UNVERIFIED.stl')]:
+  o=d.addObject('Mesh::Feature',name);o.Mesh=Mesh.Mesh(str(path));o.ViewObject.Visibility=False;group.addObject(o)
+ # Mark only the actual designed fastener axes; do not invent vehicle solids or spacers.
+ datums=d.addObject('App::DocumentObjectGroup','Mounting_Datums')
+ for name,x,z in [('Bumper',0,16),('Wheel',339.3656,12)]:
+  o=d.addObject('Part::Feature',name+'MountAxis');o.Label=name+' nominal mounting axis';o.Shape=Part.makeLine(V(x,0,z-10),V(x,0,z+18));o.ViewObject.LineColor=(.9,.12,.12);o.ViewObject.LineWidth=2;datums.addObject(o)
+ def sync():
+  for _ in range(20):G.updateGui();time.sleep(.05)
+ def save(name):
+  G.activeDocument().activeView().fitAll();sync();G.activeDocument().activeView().saveImage(str(R/'views'/name),1600,1000,'White')
+ G.activeDocument().activeView().viewAxonometric();save('01_REV5_Fitted_Isometric.png')
+ G.activeDocument().activeView().viewTop();save('02_REV5_Fitted_Front.png')
+ G.activeDocument().activeView().viewBottom();save('03_REV5_Inside.png')
+ G.activeDocument().activeView().viewAxonometric();G.activeDocument().activeView().fitAll();sync();d.recompute();d.saveAs(str(R/'Van_RIGHT_Mounting_Area_with_REV5.FCStd'))
+ (R/'done.txt').write_text('Opened updated right-side scan with revision 5 bumper in FreeCAD.')
+except:
+ import traceback;(R/'error.txt').write_text(traceback.format_exc())

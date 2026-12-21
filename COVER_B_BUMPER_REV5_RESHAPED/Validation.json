@@ -1,0 +1,40 @@
+{
+  "Cover_B_Bumper_REV5_RESHAPED_NO_TOP_ADDITION": {
+    "size_mm": [
+      84.43966674804688,
+      177.95000457763672,
+      56.33857727050781
+    ],
+    "watertight": true,
+    "consistent_winding": true,
+    "components": 1,
+    "zero_area_faces": 0,
+    "fits_Ender_with_6mm_brim": true
+  },
+  "geometry": {
+    "change": "Original wall/floor/gusset geometry deformed inward in Z; no top lip or added return",
+    "target_top_edge": "body profile + 5 mm (nominal wall 3 + design Z clearance 2)",
+    "max_inward_change_mm": 23.649969363485503,
+    "seam_transition_X_mm": [
+      80,
+      133.5
+    ],
+    "preserved_region": "Z<=24.5 mm (mount bearing surfaces); all X>=133.5 mm (seam, joining plate, pins)",
+    "original_volume_mm3": 64594.32720847356,
+    "new_volume_mm3": 56484.02784639573,
+    "reduction_percent": 12.555745546977244,
+    "mesh_simplification_mm": 0.015,
+    "frame": "original unmirrored right-side scan; prior B candidate translation retained",
+    "physical_fit": "not verified; existing printed wheel interference unchanged"
+  },
+  "scan_points_tested": 3876,
+  "scan_points_inside": 0,
+  "scan_edges_tested": 3852,
+  "scan_edge_surface_crossings": 0,
+  "wheel_overlap_mm3": 0.0,
+  "front_plate_overlap_mm3": 0.0,
+  "floor_plate_overlap_mm3": 0.0,
+  "new_cap_overlap_mm3": 0.0,
+  "new_cap_watertight": true,
+  "seam_export_sample_max_deviation_mm": 0.016705261403841258
+}
